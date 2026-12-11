@@ -58,4 +58,20 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow. TarLink's
 describes optional inspection and discovery aids; research records do not
 belong in this data-only repository.
 
+## Automated release maintenance
+
+The **Maintain application releases** GitHub Actions workflow runs twice daily
+and can also be dispatched for one application ID. It uses the latest verified
+stable TarLink binary to discover updates from compiled, reviewed upstream
+rules, selects the correct Linux archives, verifies their bytes and checks the
+resulting manifests and changed artifacts. It opens a pull request and
+explicitly dispatches the required validation on the exact update commit.
+Only a PR that passes the protected branch checks can be merged; blocked PRs
+remain open for review. Apps without approved rules or compatible artifacts
+are reported rather than changed. No installed applications are modified by
+this workflow; users obtain approved updates with `tarlink update <app>`.
+
+The workflow needs repository Actions permission to create pull requests.
+It uses the repository-scoped GitHub Actions token, not a personal token.
+
 The registry is licensed under Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
