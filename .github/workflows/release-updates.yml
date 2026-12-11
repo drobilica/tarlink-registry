@@ -33,19 +33,24 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Check for an outstanding update PR
-        id: pending
+      - name: Find apps with open update PRs
         env:
           GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
-          count=$(gh pr list --base main --state open --limit 100 --json headRefName --jq '[.[] | select(.headRefName | startswith("automation/application-releases-"))] | length')
-          echo "count=$count" >> "$GITHUB_OUTPUT"
-          if [ "$count" != 0 ]; then
-            echo "An application release PR is already open; finish it before preparing another." >> "$GITHUB_STEP_SUMMARY"
+          pending="$RUNNER_TEMP/pending-release-apps.txt"
+          numbers=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" --jq '.[] | select(.head.repo.full_name == .base.repo.full_name and (.head.ref | startswith("automation/application-releases-"))) | .number')
+          for number in $numbers; do
+            gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$number/files?per_page=100" --jq '.[].filename'
+          done | sed -nE 's@^apps/([a-z0-9][a-z0-9-]*)/manifest[.]yaml$@\1@p' | sort -u > "$pending"
+          if [ -s "$pending" ]; then
+            {
+              echo '## Apps with pending update PRs'
+              sed 's/^/- /' "$pending"
+            } >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Resolve latest stable TarLink once
-        if: steps.pending.outputs.count == '0'
         id: tarlink_release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -75,7 +80,6 @@ jobs:
           echo "binary_digest=$binary_digest" >> "$GITHUB_OUTPUT"
 
       - name: Download verified stable TarLink release
-        if: steps.pending.outputs.count == '0'
         env:
           GH_TOKEN: ${{ github.token }}
           TARLINK_TAG: ${{ steps.tarlink_release.outputs.tag }}
@@ -109,7 +113,6 @@ jobs:
           echo "TARLINK_BINARY=$release_dir/tarlink-linux-amd64" >> "$GITHUB_ENV"
 
       - name: Prepare application updates
-        if: steps.pending.outputs.count == '0'
         id: updates
         env:
           GH_TOKEN: ${{ github.token }}
@@ -117,37 +120,65 @@ jobs:
         run: |
           args=(registry update --apply --registry "$GITHUB_WORKSPACE" --json)
           if [ -n "$REQUESTED_APP" ]; then args+=(--app "$REQUESTED_APP"); fi
+          while IFS= read -r app; do
+            args+=(--exclude-app "$app")
+          done < "$RUNNER_TEMP/pending-release-apps.txt"
           status=0
           "$TARLINK_BINARY" "${args[@]}" > "$RUNNER_TEMP/release-update.json" || status=$?
           echo "status=$status" >> "$GITHUB_OUTPUT"
           # The updater can report partial success. Validate any successful
           # edits independently, but do not silently hide failed applications.
-          jq -e 'type == "object"' "$RUNNER_TEMP/release-update.json" >/dev/null
-          {
-            echo '## Application release update report'
-            echo '```json'
-            jq '.summary' "$RUNNER_TEMP/release-update.json"
-            jq '.results | map(select(.status == "error" or .status == "skipped") | {app,status,reason,detail})' "$RUNNER_TEMP/release-update.json"
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+          jq -e '.schema_version == 1 and (.results | type == "array")' "$RUNNER_TEMP/release-update.json" >/dev/null
           git diff --stat
-          if git diff --quiet -- apps; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
+
+      - name: Validate each changed application
+        id: artifacts
+        shell: bash
+        run: |
+          baseline="$RUNNER_TEMP/previous-registry"
+          candidate="$RUNNER_TEMP/candidate-registry"
+          mkdir -p "$baseline" "$candidate"
+          git archive "$GITHUB_SHA" apps runtimes | tar -x -C "$baseline"
+          cp -a "$baseline/." "$candidate/"
+          failures="$RUNNER_TEMP/release-artifact-failures.jsonl"
+          : > "$failures"
+          git diff --name-only -z -- apps > "$RUNNER_TEMP/release-changes"
+          while IFS= read -r -d '' file; do
+            [[ "$file" =~ ^apps/([a-z0-9][a-z0-9-]*)/manifest[.]yaml$ ]]
+            app=${BASH_REMATCH[1]}
+            cp -- "$file" "$candidate/$file"
+            if ! "$TARLINK_BINARY" registry check "$candidate" --old-root "$baseline"; then
+              jq -cn --arg app "$app" '{app:$app,status:"error",reason:"artifact_validation_failed",detail:"See the Validate each changed application step log."}' >> "$failures"
+              git restore --source="$GITHUB_SHA" -- "$file"
+            fi
+            cp -- "$baseline/$file" "$candidate/$file"
+          done < "$RUNNER_TEMP/release-changes"
+          if ! git diff --quiet -- apps; then
+            "$TARLINK_BINARY" registry validate "$GITHUB_WORKSPACE"
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+          if [ -s "$failures" ]; then
+            echo "failed=true" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Validate the changed artifacts
-        if: steps.updates.outputs.changed == 'true'
+      - name: Summarize upstream and validation results
         run: |
-          "$TARLINK_BINARY" registry validate "$GITHUB_WORKSPACE"
-          old_root="$RUNNER_TEMP/previous-registry"
-          mkdir -p "$old_root"
-          git archive "$GITHUB_SHA" apps runtimes | tar -x -C "$old_root"
-          "$TARLINK_BINARY" registry check "$GITHUB_WORKSPACE" --old-root "$old_root"
+          {
+            echo '## Application release updates'
+            echo '### Apps with verified changes'
+            git diff --name-only -- apps | sed -nE 's@^apps/([a-z0-9][a-z0-9-]*)/manifest[.]yaml$@- \1@p'
+            echo '### Errors and skips by reason'
+            echo '```json'
+            jq -cn --slurpfile report "$RUNNER_TEMP/release-update.json" --slurpfile failures "$RUNNER_TEMP/release-artifact-failures.jsonl" '
+              [$report[0].results[] | select(.status == "error" or .status == "skipped")] + $failures
+              | group_by(.reason)
+              | .[] | {reason: .[0].reason, apps: map({app, repository, detail})}
+            '
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Create repository-scoped release bot token
-        if: steps.updates.outputs.changed == 'true' && vars.RELEASE_UPDATE_APP_CLIENT_ID != ''
+        if: steps.artifacts.outputs.changed == 'true' && vars.RELEASE_UPDATE_APP_CLIENT_ID != ''
         id: release_bot
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
@@ -157,7 +188,7 @@ jobs:
           permission-pull-requests: write
 
       - name: Open validated release update PR
-        if: steps.updates.outputs.changed == 'true'
+        if: steps.artifacts.outputs.changed == 'true'
         id: pr
         env:
           GH_TOKEN: ${{ steps.release_bot.outputs.token || github.token }}
@@ -218,7 +249,7 @@ jobs:
           echo "Merged validated application release updates at $merge_sha." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Report incomplete upstream checks
-        if: always() && steps.updates.outputs.status != '' && steps.updates.outputs.status != '0'
+        if: always() && ((steps.updates.outputs.status != '' && steps.updates.outputs.status != '0') || steps.artifacts.outputs.failed == 'true')
         run: |
-          echo "Some applications could not be updated. See the update report." >&2
+          echo "Some applications could not be updated. See the run summary for affected apps and reasons." >&2
           exit 1
