@@ -167,16 +167,8 @@ jobs:
           BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
           REQUESTED_APP: ${{ inputs.app }}
           FULL_AUDIT: ${{ inputs.full }}
-          DISPATCH_MAINTENANCE: ${{ github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/automation/application-releases-') }}
         run: |
-          if [ "$DISPATCH_MAINTENANCE" = true ]; then
-            BASE_SHA=$(git rev-parse origin/main)
-            git merge-base --is-ancestor "$BASE_SHA" HEAD
-            old_root="$RUNNER_TEMP/previous-registry"
-            mkdir -p "$old_root"
-            git archive "$BASE_SHA" apps runtimes | tar -x -C "$old_root"
-            "$TARLINK_BINARY" registry check "$GITHUB_WORKSPACE" --old-root "$old_root"
-          elif [ "$FULL_AUDIT" = true ]; then
+          if [ "$FULL_AUDIT" = true ]; then
             "$TARLINK_BINARY" registry check "$GITHUB_WORKSPACE" --all-artifacts
           elif [ -n "$REQUESTED_APP" ]; then
             "$TARLINK_BINARY" registry check "$GITHUB_WORKSPACE" --app "$REQUESTED_APP"
