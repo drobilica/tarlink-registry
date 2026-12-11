@@ -13,7 +13,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  actions: write
+  actions: read
   checks: read
   statuses: read
 
@@ -146,11 +146,21 @@ jobs:
           git archive "$GITHUB_SHA" apps runtimes | tar -x -C "$old_root"
           "$TARLINK_BINARY" registry check "$GITHUB_WORKSPACE" --old-root "$old_root"
 
+      - name: Create repository-scoped release bot token
+        if: steps.updates.outputs.changed == 'true' && vars.RELEASE_UPDATE_APP_CLIENT_ID != ''
+        id: release_bot
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_UPDATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_UPDATE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Open validated release update PR
         if: steps.updates.outputs.changed == 'true'
         id: pr
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.release_bot.outputs.token || github.token }}
         run: |
           branch="automation/application-releases-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           git switch -c "$branch"
@@ -171,19 +181,21 @@ jobs:
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "Update pull request: $url" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Start required validation on the exact update branch
-        if: steps.pr.outputs.number != ''
+      - name: Report manual approval when no release bot is configured
+        if: steps.pr.outputs.number != '' && vars.RELEASE_UPDATE_APP_CLIENT_ID == ''
+        run: |
+          echo 'No release GitHub App is configured. Approve the PR validation on GitHub; this workflow will not merge it.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify required pull-request validation
+        if: steps.pr.outputs.number != '' && vars.RELEASE_UPDATE_APP_CLIENT_ID != ''
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ steps.pr.outputs.branch }}
           SHA: ${{ steps.pr.outputs.sha }}
         run: |
-          # GITHUB_TOKEN pushes don't automatically trigger push workflows.
-          # Dispatch validation explicitly, independently of PR workflow approval.
-          gh workflow run validate.yml --ref "$BRANCH"
           run_id=""
           for attempt in {1..30}; do
-            run_id=$(gh run list --workflow validate.yml --branch "$BRANCH" --commit "$SHA" --event workflow_dispatch --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+            run_id=$(gh run list --workflow validate.yml --branch "$BRANCH" --commit "$SHA" --event pull_request --limit 1 --json databaseId --jq '.[0].databaseId // empty')
             if [ -n "$run_id" ]; then break; fi
             sleep 10
           done
@@ -192,13 +204,12 @@ jobs:
           gh run view "$run_id" --json headSha,conclusion,jobs | jq -e --arg sha "$SHA" '.headSha == $sha and .conclusion == "success" and any(.jobs[]; .name == "structural" and .conclusion == "success") and any(.jobs[]; .name == "artifacts" and .conclusion == "success")'
 
       - name: Merge only when protected branch checks pass
-        if: steps.pr.outputs.number != ''
+        if: steps.pr.outputs.number != '' && vars.RELEASE_UPDATE_APP_CLIENT_ID != ''
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.release_bot.outputs.token }}
           PR: ${{ steps.pr.outputs.number }}
           SHA: ${{ steps.pr.outputs.sha }}
         run: |
-          gh pr checks "$PR" --required
           gh pr merge "$PR" --squash --match-head-commit "$SHA"
           gh pr view "$PR" --json state,headRefOid,mergeCommit | jq -e --arg sha "$SHA" '.state == "MERGED" and .headRefOid == $sha and .mergeCommit.oid != null'
           merge_sha=$(gh pr view "$PR" --json mergeCommit --jq .mergeCommit.oid)
