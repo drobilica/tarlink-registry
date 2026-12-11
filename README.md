@@ -66,7 +66,9 @@ stable TarLink binary to discover updates from compiled, reviewed upstream
 rules, selects the correct Linux archives, verifies their bytes and checks the
 resulting manifests and changed artifacts. It opens a pull request and waits
 for the required checks on its exact head before attempting a protected
-merge. Blocked PRs remain open for review. Apps without approved rules or
+merge. Open maintenance PRs defer only the apps they touch. Failed artifact checks
+leave the affected manifest unchanged. The run summary groups failures by
+reason. Apps without approved rules or
 compatible artifacts are reported rather than changed. No installed
 applications are modified by this workflow; users obtain approved updates
 with `tarlink update <app>`.
