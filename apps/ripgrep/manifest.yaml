@@ -1,0 +1,27 @@
+schema: 5
+id: ripgrep
+name: ripgrep
+summary: "Search files recursively from the terminal with rg"
+homepage: "https://github.com/BurntSushi/ripgrep"
+categories: [development, utilities]
+release:
+  current: "16.0.0"
+  archive: tar.gz
+  verification:
+    algorithm: sha256
+  releases:
+    - version: "16.0.0"
+      artifacts:
+        linux-amd64:
+          url: "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-unknown-linux-musl.tar.gz"
+          verification:
+            digest: "54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0"
+            source: "https://github.com/BurntSushi/ripgrep/releases/tag/16.0.0"
+        linux-arm64:
+          url: "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-aarch64-unknown-linux-gnu.tar.gz"
+          verification:
+            digest: "0b0bddcfaf42be1f3c56bf929d70defd1a2d96f2577aecbd7029a3734ddb4740"
+            source: "https://github.com/BurntSushi/ripgrep/releases/tag/16.0.0"
+application:
+  executable:
+    path: rg
