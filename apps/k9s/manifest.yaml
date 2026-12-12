@@ -4,26 +4,39 @@ name: "k9s"
 summary: "Terminal UI for Kubernetes clusters"
 homepage: "https://k9scli.io/"
 categories:
-  - "development"
-  - "utilities"
+    - "development"
+    - "utilities"
 release:
-  current: "0.51.0"
-  archive: "tar.gz"
-  verification:
-    algorithm: "sha256"
-  releases:
-    - version: "0.51.0"
-      artifacts:
-        linux-amd64:
-          url: "https://github.com/derailed/k9s/releases/download/v0.51.0/k9s_Linux_amd64.tar.gz"
-          verification:
-            digest: "c3752ad51a5a4015a113819c4eeb6e55a4d0e4b8e652494797532f6fc8161dd7"
-            source: "https://github.com/derailed/k9s/releases/download/v0.51.0/checksums.sha256"
-        linux-arm64:
-          url: "https://github.com/derailed/k9s/releases/download/v0.51.0/k9s_Linux_arm64.tar.gz"
-          verification:
-            digest: "3ee05c82e5f9198928a4e86133608ba6a2c10a2244d6a7789e820f78319d640c"
-            source: "https://github.com/derailed/k9s/releases/download/v0.51.0/checksums.sha256"
+    current: "0.60.0"
+    archive: "tar.gz"
+    verification:
+        algorithm: "sha256"
+    releases:
+        - version: "0.51.0"
+          artifacts:
+            linux-amd64:
+                url: "https://github.com/derailed/k9s/releases/download/v0.51.0/k9s_Linux_amd64.tar.gz"
+                verification:
+                    digest: "c3752ad51a5a4015a113819c4eeb6e55a4d0e4b8e652494797532f6fc8161dd7"
+                    source: "https://github.com/derailed/k9s/releases/download/v0.51.0/checksums.sha256"
+            linux-arm64:
+                url: "https://github.com/derailed/k9s/releases/download/v0.51.0/k9s_Linux_arm64.tar.gz"
+                verification:
+                    digest: "3ee05c82e5f9198928a4e86133608ba6a2c10a2244d6a7789e820f78319d640c"
+                    source: "https://github.com/derailed/k9s/releases/download/v0.51.0/checksums.sha256"
+        - channel: ""
+          version: 0.60.0
+          artifacts:
+            linux-amd64:
+                url: https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Linux_amd64.tar.gz
+                verification:
+                    digest: 5a85507b091a02d5891c90c2265d94f3ceb87b37bd9104f463fb919e7d71c53d
+                    source: https://api.github.com/repos/derailed/k9s/releases/assets/841831085
+            linux-arm64:
+                url: https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Linux_arm64.tar.gz
+                verification:
+                    digest: 02f77292730706f30448a7ed30024558505b889a8d04d0a33fbb89ee9a1d3acc
+                    source: https://api.github.com/repos/derailed/k9s/releases/assets/841831074
 application:
-  executable:
-    path: "k9s"
+    executable:
+        path: "k9s"

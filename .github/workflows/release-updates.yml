@@ -1,0 +1,255 @@
+name: Maintain application releases
+
+on:
+  schedule:
+    - cron: '23 3,15 * * *'
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Optional application ID (empty checks all reviewed upstreams)
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+  checks: read
+  statuses: read
+
+concurrency:
+  group: registry-release-updates
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Check out registry main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Find apps with open update PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          pending="$RUNNER_TEMP/pending-release-apps.txt"
+          numbers=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" --jq '.[] | select(.head.repo.full_name == .base.repo.full_name and (.head.ref | startswith("automation/application-releases-"))) | .number')
+          for number in $numbers; do
+            gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$number/files?per_page=100" --jq '.[].filename'
+          done | sed -nE 's@^apps/([a-z0-9][a-z0-9-]*)/manifest[.]yaml$@\1@p' | sort -u > "$pending"
+          if [ -s "$pending" ]; then
+            {
+              echo '## Apps with pending update PRs'
+              sed 's/^/- /' "$pending"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Resolve latest stable TarLink once
+        id: tarlink_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          release_json="$RUNNER_TEMP/tarlink-release.json"
+          gh api repos/drobilica/tarlink/releases/latest >"$release_json"
+          tag=$(jq -r .tag_name "$release_json")
+          if [[ ! "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "latest TarLink release is not stable: $tag" >&2
+            exit 1
+          fi
+          release_id=$(jq -er '.id | numbers' "$release_json")
+          checksums=$(jq -er '([.assets[] | select(.name == "checksums.txt")] | if length == 1 then .[0] | [.id, .digest] | @tsv else error("expected one checksums asset") end)' "$release_json")
+          binary=$(jq -er '([.assets[] | select(.name == "tarlink-linux-amd64")] | if length == 1 then .[0] | [.id, .digest] | @tsv else error("expected one amd64 asset") end)' "$release_json")
+          checksums_id=${checksums%%$'\t'*}
+          checksums_digest=${checksums#*$'\t'}
+          binary_id=${binary%%$'\t'*}
+          binary_digest=${binary#*$'\t'}
+          [[ "$checksums_digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          [[ "$binary_digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "release_id=$release_id" >> "$GITHUB_OUTPUT"
+          echo "checksums_id=$checksums_id" >> "$GITHUB_OUTPUT"
+          echo "checksums_digest=$checksums_digest" >> "$GITHUB_OUTPUT"
+          echo "binary_id=$binary_id" >> "$GITHUB_OUTPUT"
+          echo "binary_digest=$binary_digest" >> "$GITHUB_OUTPUT"
+
+      - name: Download verified stable TarLink release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARLINK_TAG: ${{ steps.tarlink_release.outputs.tag }}
+          TARLINK_RELEASE_ID: ${{ steps.tarlink_release.outputs.release_id }}
+          TARLINK_CHECKSUMS_ID: ${{ steps.tarlink_release.outputs.checksums_id }}
+          TARLINK_CHECKSUMS_DIGEST: ${{ steps.tarlink_release.outputs.checksums_digest }}
+          TARLINK_BINARY_ID: ${{ steps.tarlink_release.outputs.binary_id }}
+          TARLINK_BINARY_DIGEST: ${{ steps.tarlink_release.outputs.binary_digest }}
+        shell: bash
+        run: |
+          release_dir="$RUNNER_TEMP/tarlink-release"
+          mkdir -p "$release_dir"
+          release_json="$RUNNER_TEMP/tarlink-release-consumer.json"
+          gh api "repos/drobilica/tarlink/releases/$TARLINK_RELEASE_ID" >"$release_json"
+          test "$(jq -r .tag_name "$release_json")" = "$TARLINK_TAG"
+          test "$(jq -r .id "$release_json")" = "$TARLINK_RELEASE_ID"
+          jq -e --arg checksums_id "$TARLINK_CHECKSUMS_ID" --arg checksums_digest "$TARLINK_CHECKSUMS_DIGEST" --arg binary_id "$TARLINK_BINARY_ID" --arg binary_digest "$TARLINK_BINARY_DIGEST" '
+            ([.assets[] | select((.id | tostring) == $checksums_id and .name == "checksums.txt" and .digest == $checksums_digest)] | length == 1) and
+            ([.assets[] | select((.id | tostring) == $binary_id and .name == "tarlink-linux-amd64" and .digest == $binary_digest)] | length == 1)
+          ' "$release_json"
+          gh api --header 'Accept: application/octet-stream' "repos/drobilica/tarlink/releases/assets/$TARLINK_CHECKSUMS_ID" >"$release_dir/checksums.txt"
+          gh api --header 'Accept: application/octet-stream' "repos/drobilica/tarlink/releases/assets/$TARLINK_BINARY_ID" >"$release_dir/tarlink-linux-amd64"
+          test "sha256:$(sha256sum "$release_dir/checksums.txt" | awk '{print $1}')" = "$TARLINK_CHECKSUMS_DIGEST"
+          test "sha256:$(sha256sum "$release_dir/tarlink-linux-amd64" | awk '{print $1}')" = "$TARLINK_BINARY_DIGEST"
+          matches=$(awk '$2 == "tarlink-linux-amd64" { count++ } END { print count + 0 }' "$release_dir/checksums.txt")
+          test "$matches" -eq 1
+          expected=$(awk '$2 == "tarlink-linux-amd64" { print $1 }' "$release_dir/checksums.txt")
+          actual=$(sha256sum "$release_dir/tarlink-linux-amd64" | awk '{ print $1 }')
+          test "$actual" = "$expected"
+          chmod 0755 "$release_dir/tarlink-linux-amd64"
+          echo "TARLINK_BINARY=$release_dir/tarlink-linux-amd64" >> "$GITHUB_ENV"
+
+      - name: Prepare application updates
+        id: updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_APP: ${{ inputs.app }}
+        run: |
+          args=(registry update --apply --registry "$GITHUB_WORKSPACE" --json)
+          if [ -n "$REQUESTED_APP" ]; then args+=(--app "$REQUESTED_APP"); fi
+          while IFS= read -r app; do
+            args+=(--exclude-app "$app")
+          done < "$RUNNER_TEMP/pending-release-apps.txt"
+          status=0
+          "$TARLINK_BINARY" "${args[@]}" > "$RUNNER_TEMP/release-update.json" || status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          # The updater can report partial success. Validate any successful
+          # edits independently, but do not silently hide failed applications.
+          jq -e '.schema_version == 1 and (.results | type == "array")' "$RUNNER_TEMP/release-update.json" >/dev/null
+          git diff --stat
+
+      - name: Validate each changed application
+        id: artifacts
+        shell: bash
+        run: |
+          baseline="$RUNNER_TEMP/previous-registry"
+          candidate="$RUNNER_TEMP/candidate-registry"
+          mkdir -p "$baseline" "$candidate"
+          git archive "$GITHUB_SHA" apps runtimes | tar -x -C "$baseline"
+          cp -a "$baseline/." "$candidate/"
+          failures="$RUNNER_TEMP/release-artifact-failures.jsonl"
+          : > "$failures"
+          git diff --name-only -z -- apps > "$RUNNER_TEMP/release-changes"
+          while IFS= read -r -d '' file; do
+            [[ "$file" =~ ^apps/([a-z0-9][a-z0-9-]*)/manifest[.]yaml$ ]]
+            app=${BASH_REMATCH[1]}
+            cp -- "$file" "$candidate/$file"
+            if ! "$TARLINK_BINARY" registry check "$candidate" --old-root "$baseline"; then
+              jq -cn --arg app "$app" '{app:$app,status:"error",reason:"artifact_validation_failed",detail:"See the Validate each changed application step log."}' >> "$failures"
+              git restore --source="$GITHUB_SHA" -- "$file"
+            fi
+            cp -- "$baseline/$file" "$candidate/$file"
+          done < "$RUNNER_TEMP/release-changes"
+          if ! git diff --quiet -- apps; then
+            "$TARLINK_BINARY" registry validate "$GITHUB_WORKSPACE"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -s "$failures" ]; then
+            echo "failed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Summarize upstream and validation results
+        run: |
+          {
+            echo '## Application release updates'
+            echo '### Apps with verified changes'
+            git diff --name-only -- apps | sed -nE 's@^apps/([a-z0-9][a-z0-9-]*)/manifest[.]yaml$@- \1@p'
+            echo '### Errors and skips by reason'
+            echo '```json'
+            jq -cn --slurpfile report "$RUNNER_TEMP/release-update.json" --slurpfile failures "$RUNNER_TEMP/release-artifact-failures.jsonl" '
+              [$report[0].results[] | select(.status == "error" or .status == "skipped")] + $failures
+              | group_by(.reason)
+              | .[] | {reason: .[0].reason, apps: map({app, repository, detail})}
+            '
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Create repository-scoped release bot token
+        if: steps.artifacts.outputs.changed == 'true' && vars.RELEASE_UPDATE_APP_CLIENT_ID != ''
+        id: release_bot
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_UPDATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_UPDATE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Open validated release update PR
+        if: steps.artifacts.outputs.changed == 'true'
+        id: pr
+        env:
+          GH_TOKEN: ${{ steps.release_bot.outputs.token || github.token }}
+        run: |
+          branch="automation/application-releases-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add -- 'apps/*/manifest.yaml'
+          git diff --cached --quiet && exit 1
+          git config user.name tarlink-bot
+          git config user.email tarlink-bot@users.noreply.github.com
+          git commit -m "maint: update reviewed application releases"
+          sha=$(git rev-parse HEAD)
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$sha"
+          url=$(gh pr create --base main --head "$branch" --title "maint: update reviewed application releases" --body "Scheduled TarLink release maintenance. Structural and changed-artifact validation passed before opening this PR. See the [maintenance run](https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) for the update summary.")
+          number=$(gh pr view "$url" --json number --jq .number)
+          gh pr view "$number" --json baseRefName,headRefName,headRefOid,state | jq -e --arg branch "$branch" --arg sha "$sha" '.baseRefName == "main" and .headRefName == $branch and .headRefOid == $sha and .state == "OPEN"'
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Update pull request: $url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report manual approval when no release bot is configured
+        if: steps.pr.outputs.number != '' && vars.RELEASE_UPDATE_APP_CLIENT_ID == ''
+        run: |
+          echo 'No release GitHub App is configured. Approve the PR validation on GitHub; this workflow will not merge it.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify required pull-request validation
+        if: steps.pr.outputs.number != '' && vars.RELEASE_UPDATE_APP_CLIENT_ID != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.pr.outputs.branch }}
+          SHA: ${{ steps.pr.outputs.sha }}
+        run: |
+          run_id=""
+          for attempt in {1..30}; do
+            run_id=$(gh run list --workflow validate.yml --branch "$BRANCH" --commit "$SHA" --event pull_request --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+            if [ -n "$run_id" ]; then break; fi
+            sleep 10
+          done
+          test -n "$run_id"
+          gh run watch "$run_id" --exit-status --interval 30
+          gh run view "$run_id" --json headSha,conclusion,jobs | jq -e --arg sha "$SHA" '.headSha == $sha and .conclusion == "success" and any(.jobs[]; .name == "structural" and .conclusion == "success") and any(.jobs[]; .name == "artifacts" and .conclusion == "success")'
+
+      - name: Merge only when protected branch checks pass
+        if: steps.pr.outputs.number != '' && vars.RELEASE_UPDATE_APP_CLIENT_ID != ''
+        env:
+          GH_TOKEN: ${{ steps.release_bot.outputs.token }}
+          PR: ${{ steps.pr.outputs.number }}
+          SHA: ${{ steps.pr.outputs.sha }}
+        run: |
+          gh pr merge "$PR" --squash --match-head-commit "$SHA"
+          gh pr view "$PR" --json state,headRefOid,mergeCommit | jq -e --arg sha "$SHA" '.state == "MERGED" and .headRefOid == $sha and .mergeCommit.oid != null'
+          merge_sha=$(gh pr view "$PR" --json mergeCommit --jq .mergeCommit.oid)
+          git fetch origin main
+          git merge-base --is-ancestor "$merge_sha" origin/main
+          echo "Merged validated application release updates at $merge_sha." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report incomplete upstream checks
+        if: always() && ((steps.updates.outputs.status != '' && steps.updates.outputs.status != '0') || steps.artifacts.outputs.failed == 'true')
+        run: |
+          echo "Some applications could not be updated. See the run summary for affected apps and reasons." >&2
+          exit 1
