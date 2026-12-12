@@ -9,7 +9,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "1.5.0"
+    current: "1.5.2"
     archive: "tar.gz"
     verification:
         algorithm: "sha256"
@@ -51,6 +51,19 @@ release:
                 verification:
                     digest: 9599bdc3c69b66c9348419d89af32022cffd5eb26211ef58ede06e48a2f68ce5
                     source: https://api.github.com/repos/birabittoh/NocturneRecomp/releases/assets/695325365
+        - channel: ""
+          version: 1.5.2
+          artifacts:
+            linux-amd64:
+                url: https://github.com/birabittoh/NocturneRecomp/releases/download/v1.5.2/nocturnerecomp-v1.5.2-linux-amd64.tar.gz
+                verification:
+                    digest: 610d0fe6720fdc87b03e3ac33796d27aaf862467bae8d8e902e97e239d0dcb29
+                    source: https://api.github.com/repos/birabittoh/nocturnerecomp/releases/assets/714243048
+            linux-arm64:
+                url: https://github.com/birabittoh/NocturneRecomp/releases/download/v1.5.2/nocturnerecomp-v1.5.2-linux-arm64.tar.gz
+                verification:
+                    digest: bd4ac8bb0be1d104c29c24994a1bcc7034280541b8a73b21f5bf8839f2b2ca19
+                    source: https://api.github.com/repos/birabittoh/nocturnerecomp/releases/assets/714243052
 application:
     executable:
         path: "nocturnerecomp"

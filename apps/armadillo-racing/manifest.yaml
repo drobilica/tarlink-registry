@@ -8,7 +8,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "0.10.0"
+    current: "0.11.1"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -28,6 +28,14 @@ release:
                 verification:
                     digest: 3efdca78f1e6f208f5f4be1623cb0ed7fa79d088fa0ebdc97e5f5858886ef05b
                     source: https://api.github.com/repos/spacestate1/namco22-decompile/releases/assets/686640505
+        - channel: ""
+          version: 0.11.1
+          artifacts:
+            linux-amd64:
+                url: https://github.com/spacestate1/namco22-decompile/releases/download/0.11.1/ArmadilloRacing-x86_64.AppImage
+                verification:
+                    digest: 301f362a7e5a3a731df30c2f9c4bc17d5b2260d681fb4287829a603834d56bc5
+                    source: https://api.github.com/repos/spacestate1/namco22-decompile/releases/assets/859019436
 application:
     executable:
         path: "appimage"

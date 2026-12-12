@@ -6,7 +6,7 @@ homepage: "https://github.com/SteamGridDB/steam-rom-manager"
 categories:
     - "games"
 release:
-    current: "2.6.2"
+    current: "2.6.3"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -36,6 +36,19 @@ release:
                 verification:
                     digest: 1211e4ab26eb355d90a4080add6b0c3519cbc595e524c4c3a5fac59f8bd0840c
                     source: https://api.github.com/repos/steamgriddb/steam-rom-manager/releases/assets/700047260
+        - channel: ""
+          version: 2.6.3
+          artifacts:
+            linux-amd64:
+                url: https://github.com/SteamGridDB/steam-rom-manager/releases/download/v2.6.3/Steam-ROM-Manager-2.6.3.AppImage
+                verification:
+                    digest: 314b8fe6afb4ad7dcd06c66b6550c2771df7fce74593bfaf48ce6b1829c67a08
+                    source: https://api.github.com/repos/steamgriddb/steam-rom-manager/releases/assets/734296376
+            linux-arm64:
+                url: https://github.com/SteamGridDB/steam-rom-manager/releases/download/v2.6.3/Steam-ROM-Manager-2.6.3-arm64.AppImage
+                verification:
+                    digest: 6048f665c99a89f0634896680f8744322dfefc559c5df5ea8f087b963c2a5093
+                    source: https://api.github.com/repos/steamgriddb/steam-rom-manager/releases/assets/734298069
 application:
     executable:
         path: "appimage"

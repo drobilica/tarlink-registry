@@ -4,27 +4,35 @@ name: "jgenesis"
 summary: "Sega Genesis, Sega CD, 32X, Master System and Game Gear emulator"
 homepage: "https://github.com/jsgroth/jgenesis"
 categories:
-  - "emulation"
-  - "games"
+    - "emulation"
+    - "games"
 release:
-  current: "0.14.1"
-  archive: "appimage"
-  verification:
-    algorithm: "sha256"
-  releases:
-    - version: "0.14.1"
-      artifacts:
-        linux-amd64:
-          url: "https://github.com/jsgroth/jgenesis/releases/download/v0.14.1/jgenesis_0.14.1_x86_64.AppImage"
-          verification:
-            digest: "4d9181d5e7d8068cd2bc8b99324e0e29cdc3b672c2b14f85053dc8ab9e942c78"
-            source: "https://api.github.com/repos/jsgroth/jgenesis/releases/assets/525277252"
+    current: "0.15.1"
+    archive: "appimage"
+    verification:
+        algorithm: "sha256"
+    releases:
+        - version: "0.14.1"
+          artifacts:
+            linux-amd64:
+                url: "https://github.com/jsgroth/jgenesis/releases/download/v0.14.1/jgenesis_0.14.1_x86_64.AppImage"
+                verification:
+                    digest: "4d9181d5e7d8068cd2bc8b99324e0e29cdc3b672c2b14f85053dc8ab9e942c78"
+                    source: "https://api.github.com/repos/jsgroth/jgenesis/releases/assets/525277252"
+        - channel: ""
+          version: 0.15.1
+          artifacts:
+            linux-amd64:
+                url: https://github.com/jsgroth/jgenesis/releases/download/v0.15.1/jgenesis_0.15.1_x86_64.AppImage
+                verification:
+                    digest: 51551738eee7541aec5170ddb04479a968fcea3e0d0cd1754b03882d36375a8e
+                    source: https://api.github.com/repos/jsgroth/jgenesis/releases/assets/781338624
 application:
-  executable:
-    path: "appimage"
-    name: "jgenesis"
-    create-bin-link: true
+    executable:
+        path: "appimage"
+        name: "jgenesis"
+        create-bin-link: true
 desktop:
-  categories:
-    - "Game"
-    - "Emulator"
+    categories:
+        - "Game"
+        - "Emulator"
