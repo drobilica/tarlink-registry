@@ -9,7 +9,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "2.3.3"
+    current: "2.4.13"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -36,6 +36,14 @@ release:
                 verification:
                     digest: 39c022a4088a1efd0f12d5a7272451df8ca1abbb82a25d159ab96282b4d0c3d3
                     source: https://api.github.com/repos/mstan/megamanxsnesrecomp/releases/assets/668103981
+        - channel: ""
+          version: 2.4.13
+          artifacts:
+            linux-amd64:
+                url: https://github.com/mstan/MegaManXSNESRecomp/releases/download/v2.4.13/MegaManXSNESRecomp-linux-2.4.13-x86_64.AppImage
+                verification:
+                    digest: def2e024022debc9818b46cddee95847ceb5678912900029e8b65f38439972ea
+                    source: https://api.github.com/repos/mstan/megamanxsnesrecomp/releases/assets/807069838
 application:
     executable:
         path: "appimage"

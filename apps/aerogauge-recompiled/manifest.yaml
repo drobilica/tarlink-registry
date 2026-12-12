@@ -9,7 +9,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "0.7.0"
+    current: "0.7.1"
     archive: "zip"
     verification:
         algorithm: "sha256"
@@ -29,6 +29,14 @@ release:
                 verification:
                     digest: aaa4532a8c69611ad13de702ea89fb7361f5fe9215e1c62c424f1ae8f027bba2
                     source: https://api.github.com/repos/alondero/aerogauge-recomp/releases/assets/679623062
+        - channel: ""
+          version: 0.7.1
+          artifacts:
+            linux-amd64:
+                url: https://github.com/alondero/aerogauge-recomp/releases/download/v0.7.1/aerogauge-recomp-linux-x64.zip
+                verification:
+                    digest: ccecc90fdef82d16a3c73dd26e10bb353492d35bbd4dcdaacfd7b6d09ee406f3
+                    source: https://api.github.com/repos/alondero/aerogauge-recomp/releases/assets/765425765
 application:
     executable:
         path: "aerogauge_modern"

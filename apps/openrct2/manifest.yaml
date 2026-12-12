@@ -8,7 +8,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "0.5.7"
+    current: "0.5.8"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -42,6 +42,14 @@ release:
                 verification:
                     digest: d02ecb52d946d1e5f00db53a164fadbd41bbb8636f6f5cdddb44d954a3bcdb64
                     source: https://api.github.com/repos/OpenRCT2/OpenRCT2/releases/assets/698061167
+        - channel: ""
+          version: 0.5.8
+          artifacts:
+            linux-amd64:
+                url: https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.8/OpenRCT2-v0.5.8-linux-x86_64.AppImage
+                verification:
+                    digest: a9ce1c440fd80e13465148dab659fea23153542afade29780b7394c19381e2ef
+                    source: https://api.github.com/repos/openrct2/openrct2/releases/assets/840724861
 application:
     executable:
         path: "appimage"

@@ -4,32 +4,40 @@ name: "Tomba! 2 Recompiled"
 summary: "Native recompile of Tomba! 2: The Evil Swine Return"
 homepage: "https://github.com/mstan/Tomba2Recomp"
 categories:
-  - "games"
-  - "recompilation"
+    - "games"
+    - "recompilation"
 requirements:
-  - "original-game-data"
+    - "original-game-data"
 release:
-  current: "0.2.1"
-  archive: "appimage"
-  verification:
-    algorithm: "sha256"
-  releases:
-    - version: "0.2.1"
-      artifacts:
-        linux-amd64:
-          url: "https://github.com/mstan/Tomba2Recomp/releases/download/v0.2.1/Tomba2Recomp-v0.2.1-linux-x86_64.AppImage"
-          verification:
-            digest: "c74929e392c5dfb6270c51ac7d43bf451caef130d2b5129eb98d20c3c6d8f2ee"
-            source: "https://api.github.com/repos/mstan/Tomba2Recomp/releases/assets/637752683"
-    - version: "0.0.10"
-      artifacts:
-        linux-amd64:
-          url: "https://github.com/mstan/Tomba2Recomp/releases/download/v0.0.10/Tomba2Recomp-v0.0.10-linux-x86_64.AppImage"
-          verification:
-            digest: "3d9d0150cc77cc1fa54937ec9eb3c31ff9ce013ba6894fbf2567d4918c6cb48a"
-            source: "https://github.com/mstan/Tomba2Recomp/releases/download/v0.0.10/Tomba2Recomp-v0.0.10-linux-x86_64.AppImage.sha256"
+    current: "0.3.7"
+    archive: "appimage"
+    verification:
+        algorithm: "sha256"
+    releases:
+        - version: "0.2.1"
+          artifacts:
+            linux-amd64:
+                url: "https://github.com/mstan/Tomba2Recomp/releases/download/v0.2.1/Tomba2Recomp-v0.2.1-linux-x86_64.AppImage"
+                verification:
+                    digest: "c74929e392c5dfb6270c51ac7d43bf451caef130d2b5129eb98d20c3c6d8f2ee"
+                    source: "https://api.github.com/repos/mstan/Tomba2Recomp/releases/assets/637752683"
+        - version: "0.0.10"
+          artifacts:
+            linux-amd64:
+                url: "https://github.com/mstan/Tomba2Recomp/releases/download/v0.0.10/Tomba2Recomp-v0.0.10-linux-x86_64.AppImage"
+                verification:
+                    digest: "3d9d0150cc77cc1fa54937ec9eb3c31ff9ce013ba6894fbf2567d4918c6cb48a"
+                    source: "https://github.com/mstan/Tomba2Recomp/releases/download/v0.0.10/Tomba2Recomp-v0.0.10-linux-x86_64.AppImage.sha256"
+        - channel: ""
+          version: 0.3.7
+          artifacts:
+            linux-amd64:
+                url: https://github.com/mstan/Tomba2Recomp/releases/download/v0.3.7/Tomba2Recomp-v0.3.7-linux-x86_64.AppImage
+                verification:
+                    digest: ae0e6e5e6ec9e39b56c18c1cc6a0ea4dd4ed1d63ef27005575957951cb7631f8
+                    source: https://api.github.com/repos/mstan/tomba2recomp/releases/assets/793979786
 application:
-  executable:
-    path: "appimage"
-    name: "tomba2-recompiled"
-    create-bin-link: false
+    executable:
+        path: "appimage"
+        name: "tomba2-recompiled"
+        create-bin-link: false

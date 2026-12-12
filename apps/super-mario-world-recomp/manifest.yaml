@@ -9,7 +9,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "0.15.6"
+    current: "0.15.14"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -36,6 +36,14 @@ release:
                 verification:
                     digest: 893828a7aabbef1c9514d4e435e22be8963ff34c0ff121efbb1200fd03968243
                     source: https://api.github.com/repos/mstan/supermarioworldrecomp/releases/assets/700822456
+        - channel: ""
+          version: 0.15.14
+          artifacts:
+            linux-amd64:
+                url: https://github.com/mstan/SuperMarioWorldRecomp/releases/download/v0.15.14/SuperMarioWorldRecomp-linux-0.15.14-x86_64.AppImage
+                verification:
+                    digest: 0005e97b1fd34ead4f2b9e5b39929b6ccc8928b3aee7c4a35443d40da43e84a2
+                    source: https://api.github.com/repos/mstan/supermarioworldrecomp/releases/assets/803690464
 application:
     executable:
         path: "appimage"

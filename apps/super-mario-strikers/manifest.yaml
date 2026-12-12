@@ -4,33 +4,46 @@ name: "Super Mario Strikers"
 summary: "Native port of Super Mario Strikers (GameCube)"
 homepage: "https://github.com/new-coke/strikers"
 categories:
-  - "games"
+    - "games"
 requirements:
-  - "original-game-data"
+    - "original-game-data"
 release:
-  current: "1.3.0"
-  archive: "tar.gz"
-  verification:
-    algorithm: "sha256"
-  releases:
-    - version: "1.3.0"
-      artifacts:
-        linux-amd64:
-          url: "https://github.com/new-coke/strikers/releases/download/v1.3.0/strikers-linux-x86_64.tar.gz"
-          verification:
-            digest: "196de1cfdeb47db3cffc643331a67db64064e19d3e0ad734d98b589c385d290d"
-            source: "https://github.com/new-coke/strikers/releases/download/v1.3.0/SHA256SUMS"
-        linux-arm64:
-          url: "https://github.com/new-coke/strikers/releases/download/v1.3.0/strikers-linux-arm64.tar.gz"
-          verification:
-            digest: "05dbccd7a43ab677d765ab9c330cbda24d5ab62be95fa65691ed41938bf5a2be"
-            source: "https://github.com/new-coke/strikers/releases/download/v1.3.0/SHA256SUMS"
+    current: "2.0.0"
+    archive: "tar.gz"
+    verification:
+        algorithm: "sha256"
+    releases:
+        - version: "1.3.0"
+          artifacts:
+            linux-amd64:
+                url: "https://github.com/new-coke/strikers/releases/download/v1.3.0/strikers-linux-x86_64.tar.gz"
+                verification:
+                    digest: "196de1cfdeb47db3cffc643331a67db64064e19d3e0ad734d98b589c385d290d"
+                    source: "https://github.com/new-coke/strikers/releases/download/v1.3.0/SHA256SUMS"
+            linux-arm64:
+                url: "https://github.com/new-coke/strikers/releases/download/v1.3.0/strikers-linux-arm64.tar.gz"
+                verification:
+                    digest: "05dbccd7a43ab677d765ab9c330cbda24d5ab62be95fa65691ed41938bf5a2be"
+                    source: "https://github.com/new-coke/strikers/releases/download/v1.3.0/SHA256SUMS"
+        - channel: ""
+          version: 2.0.0
+          artifacts:
+            linux-amd64:
+                url: https://github.com/new-coke/strikers/releases/download/v2.0.0/strikers-linux-x86_64.tar.gz
+                verification:
+                    digest: bc87a4ecde176d400745aead7482fdf43472d0279168fa1e9dcb6ad6ea97e3cd
+                    source: https://api.github.com/repos/new-coke/strikers/releases/assets/727787262
+            linux-arm64:
+                url: https://github.com/new-coke/strikers/releases/download/v2.0.0/strikers-linux-arm64.tar.gz
+                verification:
+                    digest: 925f1be821a35d786553dacbbfdf42325cc2c62d0286a15eef7794596783dc8d
+                    source: https://api.github.com/repos/new-coke/strikers/releases/assets/727787264
 application:
-  executable:
-    path: "strikers"
-    create-bin-link: false
+    executable:
+        path: "strikers"
+        create-bin-link: false
 desktop:
-  executable: "strikers"
-  working-directory: "application-root"
-  categories:
-    - "Game"
+    executable: "strikers"
+    working-directory: "application-root"
+    categories:
+        - "Game"

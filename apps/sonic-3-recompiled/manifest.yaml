@@ -9,7 +9,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "0.7.0"
+    current: "0.8.22"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -37,6 +37,14 @@ release:
                 verification:
                     digest: 476c40fb612adec514ce960a9031544e1e9bd5789d2d55ed7ebc9a53107d5a1a
                     source: https://api.github.com/repos/mstan/sonic3andknucklesrecomp/releases/assets/700843720
+        - channel: ""
+          version: 0.8.22
+          artifacts:
+            linux-amd64:
+                url: https://github.com/mstan/Sonic3AndKnucklesRecomp/releases/download/v0.8.22/Sonic3Recomp-linux-x86_64-v0.8.22.AppImage
+                verification:
+                    digest: 1ee9aa9d03b125bc11cd356a4d211f674f81d138d98195435a14c4b248b1e3c4
+                    source: https://api.github.com/repos/mstan/sonic3andknucklesrecomp/releases/assets/813922758
 application:
     executable:
         path: "appimage"
