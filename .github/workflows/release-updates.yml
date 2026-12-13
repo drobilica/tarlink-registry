@@ -250,6 +250,27 @@ jobs:
 
       - name: Report incomplete upstream checks
         if: always() && ((steps.updates.outputs.status != '' && steps.updates.outputs.status != '0') || steps.artifacts.outputs.failed == 'true')
+        env:
+          REQUESTED_APP: ${{ inputs.app }}
+          UPDATE_STATUS: ${{ steps.updates.outputs.status }}
+          ARTIFACT_FAILURE: ${{ steps.artifacts.outputs.failed }}
         run: |
+          # Full scans can defer decisions that require maintainer review.
+          # Keep targeted requests and artifact validation strict.
+          if [[ -z "$REQUESTED_APP" && "$UPDATE_STATUS" == 1 && "$ARTIFACT_FAILURE" != true ]] &&
+            review=$(jq -er '
+              .summary.errors as $errors |
+              [.results[] | select(.status == "error")]
+              | select(length > 0 and length == $errors and all(.[];
+                  .reason == "missing_platform_asset" or
+                  .reason == "ambiguous_platform_asset" or
+                  (.reason == "apply_failed" and .detail == "desktop icon changed; manual review required") or
+                  (.reason == "upstream_http_error" and .detail == "GitHub API returned 451 Unavailable For Legal Reasons")
+                ))
+              | map(.app) | join(", ")
+            ' "$RUNNER_TEMP/release-update.json"); then
+            echo "::warning::Manual review required for $review. See the run summary for details."
+            exit 0
+          fi
           echo "Some applications could not be updated. See the run summary for affected apps and reasons." >&2
           exit 1
