@@ -1,0 +1,30 @@
+schema: 5
+id: helix
+name: Helix
+summary: Edit code with multiple selections and syntax-aware navigation
+homepage: https://github.com/helix-editor/helix
+categories:
+- development
+- utilities
+release:
+  current: 25.07.1
+  archive: tar.xz
+  verification:
+    algorithm: sha256
+  releases:
+  - version: 25.07.1
+    artifacts:
+      linux-amd64:
+        url: https://github.com/helix-editor/helix/releases/download/25.07.1/helix-25.07.1-x86_64-linux.tar.xz
+        verification:
+          digest: 3f08e63ecd388fff657ad39722f88bb03dcf326f1f2da2700d99e1dc40ab2e8b
+          source: https://api.github.com/repos/helix-editor/helix/releases/assets/274144380
+      linux-arm64:
+        url: https://github.com/helix-editor/helix/releases/download/25.07.1/helix-25.07.1-aarch64-linux.tar.xz
+        verification:
+          digest: ce23fa8d395e633e3e54c052012f11965d91d8d5c2bfa659685f50430b4f8175
+          source: https://api.github.com/repos/helix-editor/helix/releases/assets/274144408
+application:
+  executable:
+    name: hx
+    path: hx

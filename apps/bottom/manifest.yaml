@@ -1,0 +1,29 @@
+schema: 5
+id: bottom
+name: bottom
+summary: Monitor processes and system resources in a terminal
+homepage: https://github.com/clementtsang/bottom
+categories:
+- utilities
+release:
+  current: 0.15.0
+  archive: tar.gz
+  verification:
+    algorithm: sha256
+  releases:
+  - version: 0.15.0
+    artifacts:
+      linux-amd64:
+        url: https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_x86_64-unknown-linux-musl.tar.gz
+        verification:
+          digest: c66d6a0148102f107800919cd0ff6cce8767ae998f3c954b72e37a7f769e3ae2
+          source: https://api.github.com/repos/clementtsang/bottom/releases/assets/696808860
+      linux-arm64:
+        url: https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_aarch64-unknown-linux-musl.tar.gz
+        verification:
+          digest: 78e03e96d02e946be1f94066cd78f1adc3bb8c0db5f53fdf24d70a3ab351e05c
+          source: https://api.github.com/repos/clementtsang/bottom/releases/assets/696808755
+application:
+  executable:
+    name: btm
+    path: btm

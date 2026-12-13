@@ -1,0 +1,29 @@
+schema: 5
+id: procs
+name: procs
+summary: List and filter running processes
+homepage: https://github.com/dalance/procs
+categories:
+- utilities
+release:
+  current: 0.14.12
+  archive: zip
+  verification:
+    algorithm: sha256
+  releases:
+  - version: 0.14.12
+    artifacts:
+      linux-amd64:
+        url: https://github.com/dalance/procs/releases/download/v0.14.12/procs-v0.14.12-x86_64-linux.zip
+        verification:
+          digest: 81964faf9d5cd0e9f399d5d0954fb6fe4d4d9f7d3cbec4507633df5a45b11713
+          source: https://api.github.com/repos/dalance/procs/releases/assets/457525859
+      linux-arm64:
+        url: https://github.com/dalance/procs/releases/download/v0.14.12/procs-v0.14.12-aarch64-linux.zip
+        verification:
+          digest: 74b4f82acc6fe553cbd5af20ba0baac420b42bef9bb0cbb38fef14b8317d9f91
+          source: https://api.github.com/repos/dalance/procs/releases/assets/457524789
+application:
+  executable:
+    name: procs
+    path: procs

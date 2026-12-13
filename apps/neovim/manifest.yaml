@@ -1,0 +1,30 @@
+schema: 5
+id: neovim
+name: Neovim
+summary: Edit text and code in an extensible modal editor
+homepage: https://github.com/neovim/neovim
+categories:
+- development
+- utilities
+release:
+  current: 0.13.0
+  archive: tar.gz
+  verification:
+    algorithm: sha256
+  releases:
+  - version: 0.13.0
+    artifacts:
+      linux-amd64:
+        url: https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-x86_64.tar.gz
+        verification:
+          digest: c5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a805a0
+          source: https://api.github.com/repos/neovim/neovim/releases/assets/856500097
+      linux-arm64:
+        url: https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-arm64.tar.gz
+        verification:
+          digest: 2b7008f7f7dbf794b5d9e9a21422d629b4e46df98954b67eca1e0700c21f98b8
+          source: https://api.github.com/repos/neovim/neovim/releases/assets/856500101
+application:
+  executable:
+    name: nvim
+    path: bin/nvim

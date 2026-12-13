@@ -1,0 +1,29 @@
+schema: 5
+id: diskus
+name: diskus
+summary: Calculate directory sizes in parallel
+homepage: https://github.com/sharkdp/diskus
+categories:
+- utilities
+release:
+  current: 0.9.0
+  archive: tar.gz
+  verification:
+    algorithm: sha256
+  releases:
+  - version: 0.9.0
+    artifacts:
+      linux-amd64:
+        url: https://github.com/sharkdp/diskus/releases/download/v0.9.0/diskus-v0.9.0-x86_64-unknown-linux-musl.tar.gz
+        verification:
+          digest: 6ed6fbbd8b14c9daf2e56e690ee16761ceea5bf73b48813b3d723d8498146dc4
+          source: https://api.github.com/repos/sharkdp/diskus/releases/assets/325294150
+      linux-arm64:
+        url: https://github.com/sharkdp/diskus/releases/download/v0.9.0/diskus-v0.9.0-aarch64-unknown-linux-gnu.tar.gz
+        verification:
+          digest: de8d7b4147911ed228fffeb49e4d19bc42c23a65eb4e3db98058ad9778a835cb
+          source: https://api.github.com/repos/sharkdp/diskus/releases/assets/325294200
+application:
+  executable:
+    name: diskus
+    path: diskus

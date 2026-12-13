@@ -1,0 +1,29 @@
+schema: 5
+id: duf
+name: duf
+summary: Display filesystem capacity and free space
+homepage: https://github.com/muesli/duf
+categories:
+- utilities
+release:
+  current: 0.9.1
+  archive: tar.gz
+  verification:
+    algorithm: sha256
+  releases:
+  - version: 0.9.1
+    artifacts:
+      linux-amd64:
+        url: https://github.com/muesli/duf/releases/download/v0.9.1/duf_0.9.1_linux_x86_64.tar.gz
+        verification:
+          digest: 5add851e7062c5e56939abb664705e4d14fa2d06289490aff31d51f153832de7
+          source: https://api.github.com/repos/muesli/duf/releases/assets/291083805
+      linux-arm64:
+        url: https://github.com/muesli/duf/releases/download/v0.9.1/duf_0.9.1_linux_arm64.tar.gz
+        verification:
+          digest: 22ea0ad29f6610bf443aa351e600de97e47a9b380ef58316606a84bb8f595216
+          source: https://api.github.com/repos/muesli/duf/releases/assets/291083817
+application:
+  executable:
+    name: duf
+    path: duf
