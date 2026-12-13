@@ -68,8 +68,10 @@ resulting manifests and changed artifacts. It opens a pull request and waits
 for the required checks on its exact head before attempting a protected
 merge. Open maintenance PRs defer only the apps they touch. Failed artifact checks
 leave the affected manifest unchanged. The run summary groups failures by
-reason. Apps without approved rules or
-compatible artifacts are reported rather than changed. No installed
+reason. Full scans warn when an upstream returns HTTP 451, a platform asset
+is missing or ambiguous, or a changed desktop icon needs review. These apps
+remain unchanged. Other updater errors, failed artifact checks and errors in
+single-app runs still fail the workflow. No installed
 applications are modified by this workflow; users obtain approved updates
 with `tarlink update <app>`.
 
