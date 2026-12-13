@@ -4,37 +4,45 @@ name: "Mega Man X5 Recomp"
 summary: "Native recompile of Mega Man X5"
 homepage: "https://github.com/mstan/MegaManX5Recomp"
 categories:
-  - "games"
-  - "recompilation"
+    - "games"
+    - "recompilation"
 requirements:
-  - "original-game-data"
+    - "original-game-data"
 release:
-  current: "0.1.0-alpha"
-  archive: "appimage"
-  verification:
-    algorithm: "sha256"
-  releases:
-    - version: "0.1.0-alpha"
-      artifacts:
-        linux-amd64:
-          url: "https://github.com/mstan/MegaManX5Recomp/releases/download/v0.1.0-alpha/MegaManX5Recomp-v0.1.0-alpha-linux-x86_64.AppImage"
-          verification:
-            digest: "00040f8701738c9c11d215c1f3cf4cf539709ec02c4e1d77019c37ea9ca26843"
-            source: "https://api.github.com/repos/mstan/MegaManX5Recomp/releases/assets/558605869"
-    - version: "0.0.2-alpha"
-      artifacts:
-        linux-amd64:
-          url: "https://github.com/mstan/MegaManX5Recomp/releases/download/v0.0.2-alpha/MegaManX5Recomp-v0.0.2-alpha-linux-x86_64.AppImage"
-          verification:
-            digest: "5c0928d3a7224101b65b6dc5b3e0d2dc5b8ec0789f5958e1df600aafb2ee84b0"
-            source: "https://api.github.com/repos/mstan/MegaManX5Recomp/releases/assets/504214247"
+    current: "1.0.4"
+    archive: "appimage"
+    verification:
+        algorithm: "sha256"
+    releases:
+        - version: "0.1.0-alpha"
+          artifacts:
+            linux-amd64:
+                url: "https://github.com/mstan/MegaManX5Recomp/releases/download/v0.1.0-alpha/MegaManX5Recomp-v0.1.0-alpha-linux-x86_64.AppImage"
+                verification:
+                    digest: "00040f8701738c9c11d215c1f3cf4cf539709ec02c4e1d77019c37ea9ca26843"
+                    source: "https://api.github.com/repos/mstan/MegaManX5Recomp/releases/assets/558605869"
+        - version: "0.0.2-alpha"
+          artifacts:
+            linux-amd64:
+                url: "https://github.com/mstan/MegaManX5Recomp/releases/download/v0.0.2-alpha/MegaManX5Recomp-v0.0.2-alpha-linux-x86_64.AppImage"
+                verification:
+                    digest: "5c0928d3a7224101b65b6dc5b3e0d2dc5b8ec0789f5958e1df600aafb2ee84b0"
+                    source: "https://api.github.com/repos/mstan/MegaManX5Recomp/releases/assets/504214247"
+        - channel: ""
+          version: 1.0.4
+          artifacts:
+            linux-amd64:
+                url: https://github.com/mstan/MegaManX5Recomp/releases/download/v1.0.4/MegaManX5Recomp-v1.0.4-linux-x86_64.AppImage
+                verification:
+                    digest: 7b7f370786aa17414ec9721a7f6be826a73c48637985a447ae9f7552bd18aa2a
+                    source: https://api.github.com/repos/mstan/megamanx5recomp/releases/assets/784910682
 application:
-  executable:
-    path: "appimage"
-    name: "mega-man-x5-recomp"
-    create-bin-link: false
+    executable:
+        path: "appimage"
+        name: "mega-man-x5-recomp"
+        create-bin-link: false
 desktop:
-  executable: "mega-man-x5-recomp"
-  working-directory: "application-root"
-  categories:
-    - "Game"
+    executable: "mega-man-x5-recomp"
+    working-directory: "application-root"
+    categories:
+        - "Game"
