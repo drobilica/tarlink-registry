@@ -6,7 +6,7 @@ homepage: "https://solidcraft.io"
 categories:
     - "graphics"
 release:
-    current: "0.62.0"
+    current: "0.63.0"
     archive: "tar.gz"
     verification:
         algorithm: "sha256"
@@ -49,6 +49,19 @@ release:
                 verification:
                     digest: 595581b9d4bd5c8d1c72bc03beda800bbe2bfb29aefd18048e6df0d9a18f1b94
                     source: https://api.github.com/repos/tangency-labs/solidcraft/releases/assets/868275878
+        - channel: ""
+          version: 0.63.0
+          artifacts:
+            linux-amd64:
+                url: https://github.com/tangency-labs/solidcraft/releases/download/v0.63.0/solidcraft-0.63.0-linux-x86_64.tar.gz
+                verification:
+                    digest: 97cd56d4da008888d3e4fe6967af34dcff0023f358245a8d5409e2e1e6f4ac8f
+                    source: https://api.github.com/repos/tangency-labs/solidcraft/releases/assets/872553435
+            linux-arm64:
+                url: https://github.com/tangency-labs/solidcraft/releases/download/v0.63.0/solidcraft-0.63.0-linux-aarch64.tar.gz
+                verification:
+                    digest: 7ed6e41cd2ac8e90b36938a5b3ba1e7d0e58879567a8c26204ab90dd92f2eb57
+                    source: https://api.github.com/repos/tangency-labs/solidcraft/releases/assets/872553078
 application:
     executable:
         path: "bin/solidcraft"
