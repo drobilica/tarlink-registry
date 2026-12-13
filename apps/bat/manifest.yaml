@@ -1,0 +1,29 @@
+schema: 5
+id: bat
+name: bat
+summary: View files with syntax highlighting and Git annotations
+homepage: https://github.com/sharkdp/bat
+categories:
+- utilities
+release:
+  current: 0.27.0
+  archive: tar.gz
+  verification:
+    algorithm: sha256
+  releases:
+  - version: 0.27.0
+    artifacts:
+      linux-amd64:
+        url: https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-unknown-linux-musl.tar.gz
+        verification:
+          digest: 350b244087c555d316f82c3c2ee45e3273b4dac2530890be892452eb8aa3d22c
+          source: https://api.github.com/repos/sharkdp/bat/releases/assets/803660760
+      linux-arm64:
+        url: https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-aarch64-unknown-linux-musl.tar.gz
+        verification:
+          digest: 4a071fc6bcf3cd6eca70981b172cf0f0e25ba8caa286daddaf4303576172f9bd
+          source: https://api.github.com/repos/sharkdp/bat/releases/assets/803660755
+application:
+  executable:
+    name: bat
+    path: bat

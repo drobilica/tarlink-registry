@@ -1,0 +1,30 @@
+schema: 5
+id: delta
+name: delta
+summary: Display Git diffs with syntax highlighting
+homepage: https://github.com/dandavison/delta
+categories:
+- development
+- utilities
+release:
+  current: 0.23.0
+  archive: tar.gz
+  verification:
+    algorithm: sha256
+  releases:
+  - version: 0.23.0
+    artifacts:
+      linux-amd64:
+        url: https://github.com/dandavison/delta/releases/download/0.23.0/delta-0.23.0-x86_64-unknown-linux-musl.tar.gz
+        verification:
+          digest: 1472cad04c27ef25e986a04bdec77f8eb0c2ba3b1a8c9c0a5ac5440e2a10c17a
+          source: https://api.github.com/repos/dandavison/delta/releases/assets/805655490
+      linux-arm64:
+        url: https://github.com/dandavison/delta/releases/download/0.23.0/delta-0.23.0-aarch64-unknown-linux-gnu.tar.gz
+        verification:
+          digest: 372f3247b8a53201f254a914afebf168e56428d2bb4a2066c6cdf917c6a2ba21
+          source: https://api.github.com/repos/dandavison/delta/releases/assets/805657477
+application:
+  executable:
+    name: delta
+    path: delta

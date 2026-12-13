@@ -1,0 +1,29 @@
+schema: 5
+id: vivid
+name: vivid
+summary: Generate color themes for directory listings
+homepage: https://github.com/sharkdp/vivid
+categories:
+- utilities
+release:
+  current: 0.11.1
+  archive: tar.gz
+  verification:
+    algorithm: sha256
+  releases:
+  - version: 0.11.1
+    artifacts:
+      linux-amd64:
+        url: https://github.com/sharkdp/vivid/releases/download/v0.11.1/vivid-v0.11.1-x86_64-unknown-linux-musl.tar.gz
+        verification:
+          digest: f1a80a39c75ceae43c4187f302e66c0a45d941ed1479456a0d5ddef665663181
+          source: https://api.github.com/repos/sharkdp/vivid/releases/assets/392656024
+      linux-arm64:
+        url: https://github.com/sharkdp/vivid/releases/download/v0.11.1/vivid-v0.11.1-aarch64-unknown-linux-gnu.tar.gz
+        verification:
+          digest: 99bf6438b3403bc9255a83363fe5ed49a0f8bd86377a561420836af14dc8e9ee
+          source: https://api.github.com/repos/sharkdp/vivid/releases/assets/392656126
+application:
+  executable:
+    name: vivid
+    path: vivid

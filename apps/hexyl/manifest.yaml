@@ -1,0 +1,29 @@
+schema: 5
+id: hexyl
+name: hexyl
+summary: Inspect file contents in hexadecimal
+homepage: https://github.com/sharkdp/hexyl
+categories:
+- utilities
+release:
+  current: 0.17.0
+  archive: tar.gz
+  verification:
+    algorithm: sha256
+  releases:
+  - version: 0.17.0
+    artifacts:
+      linux-amd64:
+        url: https://github.com/sharkdp/hexyl/releases/download/v0.17.0/hexyl-v0.17.0-x86_64-unknown-linux-musl.tar.gz
+        verification:
+          digest: 82b374b800cc965f4116b9d5d6a50394945170d4f65b9ef6ced3b82b014de8a6
+          source: https://api.github.com/repos/sharkdp/hexyl/releases/assets/355844488
+      linux-arm64:
+        url: https://github.com/sharkdp/hexyl/releases/download/v0.17.0/hexyl-v0.17.0-aarch64-unknown-linux-gnu.tar.gz
+        verification:
+          digest: 70b97648935f98801fd3c3e4758ff4e92afcf7e75316ff65d4e4f5d2e321b658
+          source: https://api.github.com/repos/sharkdp/hexyl/releases/assets/355844535
+application:
+  executable:
+    name: hexyl
+    path: hexyl

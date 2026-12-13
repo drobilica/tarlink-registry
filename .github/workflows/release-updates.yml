@@ -165,6 +165,8 @@ jobs:
         run: |
           {
             echo '## Application release updates'
+            echo '### Upstream scan health'
+            jq -r '.summary.health | to_entries[] | "- \(.key): \(.value)"' "$RUNNER_TEMP/release-update.json"
             echo '### Apps with verified changes'
             git diff --name-only -- apps | sed -nE 's@^apps/([a-z0-9][a-z0-9-]*)/manifest[.]yaml$@- \1@p'
             echo '### Errors and skips by reason'
@@ -172,7 +174,7 @@ jobs:
             jq -cn --slurpfile report "$RUNNER_TEMP/release-update.json" --slurpfile failures "$RUNNER_TEMP/release-artifact-failures.jsonl" '
               [$report[0].results[] | select(.status == "error" or .status == "skipped")] + $failures
               | group_by(.reason)
-              | .[] | {reason: .[0].reason, apps: map({app, repository, detail})}
+              | .[] | {reason: .[0].reason, apps: map({app, repository, health, http_status, detail})}
             '
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
@@ -262,10 +264,7 @@ jobs:
               .summary.errors as $errors |
               [.results[] | select(.status == "error")]
               | select(length > 0 and length == $errors and all(.[];
-                  .reason == "missing_platform_asset" or
-                  .reason == "ambiguous_platform_asset" or
-                  (.reason == "apply_failed" and .detail == "desktop icon changed; manual review required") or
-                  (.reason == "upstream_http_error" and .detail == "GitHub API returned 451 Unavailable For Legal Reasons")
+                  .health == "review" or .health == "blocked"
                 ))
               | map(.app) | join(", ")
             ' "$RUNNER_TEMP/release-update.json"); then

@@ -1,0 +1,30 @@
+schema: 5
+id: hyperfine
+name: hyperfine
+summary: Benchmark command execution times
+homepage: https://github.com/sharkdp/hyperfine
+categories:
+- development
+- utilities
+release:
+  current: 2.0.0
+  archive: tar.gz
+  verification:
+    algorithm: sha256
+  releases:
+  - version: 2.0.0
+    artifacts:
+      linux-amd64:
+        url: https://github.com/sharkdp/hyperfine/releases/download/v2.0.0/hyperfine-v2.0.0-x86_64-unknown-linux-musl.tar.gz
+        verification:
+          digest: 38e59087bd65520930a13cf513d8a493b7043741e8ad62349a8a9929eb61bc5c
+          source: https://api.github.com/repos/sharkdp/hyperfine/releases/assets/619832904
+      linux-arm64:
+        url: https://github.com/sharkdp/hyperfine/releases/download/v2.0.0/hyperfine-v2.0.0-aarch64-unknown-linux-musl.tar.gz
+        verification:
+          digest: f0591c2cb8f66f2d2624d23979cf96dc99a67cb935f9925c82b9a4e3ffe5b2e1
+          source: https://api.github.com/repos/sharkdp/hyperfine/releases/assets/619832413
+application:
+  executable:
+    name: hyperfine
+    path: hyperfine

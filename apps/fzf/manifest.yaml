@@ -1,0 +1,29 @@
+schema: 5
+id: fzf
+name: fzf
+summary: Filter lists interactively with fuzzy matching
+homepage: https://github.com/junegunn/fzf
+categories:
+- utilities
+release:
+  current: 0.75.0
+  archive: tar.gz
+  verification:
+    algorithm: sha256
+  releases:
+  - version: 0.75.0
+    artifacts:
+      linux-amd64:
+        url: https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_amd64.tar.gz
+        verification:
+          digest: 0d6640f83582d991cf429754baad64b07e3a4e439a6019670f4b91da1314141c
+          source: https://api.github.com/repos/junegunn/fzf/releases/assets/720590794
+      linux-arm64:
+        url: https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_arm64.tar.gz
+        verification:
+          digest: bd0717badb6a5620387e014bb94209aac4d9eab6ab77b5348eabb0833aeb4d59
+          source: https://api.github.com/repos/junegunn/fzf/releases/assets/720590838
+application:
+  executable:
+    name: fzf
+    path: fzf

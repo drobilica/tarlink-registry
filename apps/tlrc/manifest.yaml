@@ -1,0 +1,29 @@
+schema: 5
+id: tlrc
+name: tlrc
+summary: Look up practical command examples from tldr pages
+homepage: https://github.com/tldr-pages/tlrc
+categories:
+- utilities
+release:
+  current: 1.13.1
+  archive: tar.gz
+  verification:
+    algorithm: sha256
+  releases:
+  - version: 1.13.1
+    artifacts:
+      linux-amd64:
+        url: https://github.com/tldr-pages/tlrc/releases/download/v1.13.1/tlrc-v1.13.1-x86_64-unknown-linux-musl.tar.gz
+        verification:
+          digest: e63b80e180b956ae2114c39d7fb10e607ffaa46b6d8c370d90868389a228584d
+          source: https://api.github.com/repos/tldr-pages/tlrc/releases/assets/427272680
+      linux-arm64:
+        url: https://github.com/tldr-pages/tlrc/releases/download/v1.13.1/tlrc-v1.13.1-aarch64-unknown-linux-musl.tar.gz
+        verification:
+          digest: f2e52e567d22301ea926095eef97daefe2a60c2bea6222ecc27136a9c338e9f7
+          source: https://api.github.com/repos/tldr-pages/tlrc/releases/assets/427273232
+application:
+  executable:
+    name: tldr
+    path: tldr

@@ -1,0 +1,30 @@
+schema: 5
+id: xh
+name: xh
+summary: Send HTTP requests from the terminal
+homepage: https://github.com/ducaale/xh
+categories:
+- development
+- utilities
+release:
+  current: 0.26.3
+  archive: tar.gz
+  verification:
+    algorithm: sha256
+  releases:
+  - version: 0.26.3
+    artifacts:
+      linux-amd64:
+        url: https://github.com/ducaale/xh/releases/download/v0.26.3/xh-v0.26.3-x86_64-unknown-linux-musl.tar.gz
+        verification:
+          digest: cbbf53bd76007d57d95e4bed8ba7fb3b7fcec22af4bdfc1ff119cd5de351e74f
+          source: https://api.github.com/repos/ducaale/xh/releases/assets/661697813
+      linux-arm64:
+        url: https://github.com/ducaale/xh/releases/download/v0.26.3/xh-v0.26.3-aarch64-unknown-linux-musl.tar.gz
+        verification:
+          digest: a45d8cb6c234c6850f9fc2395fc3544ab7691fb511237f00179aedba1bcd525e
+          source: https://api.github.com/repos/ducaale/xh/releases/assets/661696698
+application:
+  executable:
+    name: xh
+    path: xh

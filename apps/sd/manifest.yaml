@@ -1,0 +1,29 @@
+schema: 5
+id: sd
+name: sd
+summary: Find and replace text using regular expressions
+homepage: https://github.com/chmln/sd
+categories:
+- utilities
+release:
+  current: 1.1.0
+  archive: tar.gz
+  verification:
+    algorithm: sha256
+  releases:
+  - version: 1.1.0
+    artifacts:
+      linux-amd64:
+        url: https://github.com/chmln/sd/releases/download/v1.1.0/sd-v1.1.0-x86_64-unknown-linux-musl.tar.gz
+        verification:
+          digest: 02f00f4777d43e8e95b7b8d49e1a0d6e502fed4b8e79c1c8b8063857a30caa2e
+          source: https://api.github.com/repos/chmln/sd/releases/assets/362325321
+      linux-arm64:
+        url: https://github.com/chmln/sd/releases/download/v1.1.0/sd-v1.1.0-aarch64-unknown-linux-musl.tar.gz
+        verification:
+          digest: ec8c93c0533ff21f4851d11566808d4082544baf063d9b96ea77c27e98b7cd99
+          source: https://api.github.com/repos/chmln/sd/releases/assets/362325535
+application:
+  executable:
+    name: sd
+    path: sd
