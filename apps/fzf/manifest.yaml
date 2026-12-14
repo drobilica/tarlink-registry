@@ -4,26 +4,39 @@ name: fzf
 summary: Filter lists interactively with fuzzy matching
 homepage: https://github.com/junegunn/fzf
 categories:
-- utilities
+    - utilities
 release:
-  current: 0.75.0
-  archive: tar.gz
-  verification:
-    algorithm: sha256
-  releases:
-  - version: 0.75.0
-    artifacts:
-      linux-amd64:
-        url: https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_amd64.tar.gz
-        verification:
-          digest: 0d6640f83582d991cf429754baad64b07e3a4e439a6019670f4b91da1314141c
-          source: https://api.github.com/repos/junegunn/fzf/releases/assets/720590794
-      linux-arm64:
-        url: https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_arm64.tar.gz
-        verification:
-          digest: bd0717badb6a5620387e014bb94209aac4d9eab6ab77b5348eabb0833aeb4d59
-          source: https://api.github.com/repos/junegunn/fzf/releases/assets/720590838
+    current: 0.76.0
+    archive: tar.gz
+    verification:
+        algorithm: sha256
+    releases:
+        - version: 0.75.0
+          artifacts:
+            linux-amd64:
+                url: https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_amd64.tar.gz
+                verification:
+                    digest: 0d6640f83582d991cf429754baad64b07e3a4e439a6019670f4b91da1314141c
+                    source: https://api.github.com/repos/junegunn/fzf/releases/assets/720590794
+            linux-arm64:
+                url: https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_arm64.tar.gz
+                verification:
+                    digest: bd0717badb6a5620387e014bb94209aac4d9eab6ab77b5348eabb0833aeb4d59
+                    source: https://api.github.com/repos/junegunn/fzf/releases/assets/720590838
+        - channel: ""
+          version: 0.76.0
+          artifacts:
+            linux-amd64:
+                url: https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_amd64.tar.gz
+                verification:
+                    digest: 7eb7b8db41cd3d996979cc816e79221613aa841ab895943b4156fca44177d4a5
+                    source: https://api.github.com/repos/junegunn/fzf/releases/assets/879721166
+            linux-arm64:
+                url: https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_arm64.tar.gz
+                verification:
+                    digest: 1c392676742a34bbadbfd8d8b5223836016a6da9afdc35e6785e32d57d5e85b4
+                    source: https://api.github.com/repos/junegunn/fzf/releases/assets/879720977
 application:
-  executable:
-    name: fzf
-    path: fzf
+    executable:
+        name: fzf
+        path: fzf

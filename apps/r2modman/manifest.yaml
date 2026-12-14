@@ -6,7 +6,7 @@ homepage: "https://github.com/ebkr/r2modmanPlus"
 categories:
     - "games"
 release:
-    current: "3.2.21"
+    current: "3.2.22"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -40,6 +40,14 @@ release:
                 verification:
                     digest: ff2562c9503c48417d2ca3358967030dbf3e9f318ebe1c5547191457e09d31b6
                     source: https://api.github.com/repos/ebkr/r2modmanplus/releases/assets/684251860
+        - channel: ""
+          version: 3.2.22
+          artifacts:
+            linux-amd64:
+                url: https://github.com/ebkr/r2modmanPlus/releases/download/v3.2.22/r2modman-3.2.22.AppImage
+                verification:
+                    digest: 3bb6423be6aa19c0df4691bde27b331ebe9d68d36d14fb56110c5f3c842d58b6
+                    source: https://api.github.com/repos/ebkr/r2modmanplus/releases/assets/877589543
 application:
     executable:
         path: "appimage"
