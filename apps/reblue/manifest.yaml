@@ -9,7 +9,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "1.4.1"
+    current: "1.5.0"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -51,6 +51,19 @@ release:
                 verification:
                     digest: 4c9928163afc57275477606dc5cd4a5d34408c6ddd01902e5608bfd05f5a9958
                     source: https://api.github.com/repos/zolaware/reblue/releases/assets/834380630
+        - channel: ""
+          version: 1.5.0
+          artifacts:
+            linux-amd64:
+                url: https://github.com/zolaware/reblue/releases/download/v1.5.0/reblue-1.5.0-x86_64.AppImage
+                verification:
+                    digest: bc7c9732c027ade02ed90f06ae9f086dfddcd9128428c43d7a4c176eb67fcb7c
+                    source: https://api.github.com/repos/zolaware/reblue/releases/assets/876651959
+            linux-arm64:
+                url: https://github.com/zolaware/reblue/releases/download/v1.5.0/reblue-1.5.0-aarch64.AppImage
+                verification:
+                    digest: c611f3e7e7dfaf2efc4fbb65074b8242ce8fc1539a0419b8c500a3f1bd83ffbd
+                    source: https://api.github.com/repos/zolaware/reblue/releases/assets/876651960
 application:
     executable:
         path: "appimage"
