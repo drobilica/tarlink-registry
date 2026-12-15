@@ -8,7 +8,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "0.11.1"
+    current: "0.12.0"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -36,6 +36,14 @@ release:
                 verification:
                     digest: 5f83bac0594571e5e9c51d25a7bc2c434fd50a1e1ed263e7b705cbc0af565b5a
                     source: https://api.github.com/repos/spacestate1/namco22-decompile/releases/assets/859019661
+        - channel: ""
+          version: 0.12.0
+          artifacts:
+            linux-amd64:
+                url: https://github.com/spacestate1/namco22-decompile/releases/download/0.12.0/PropCycle-x86_64.AppImage
+                verification:
+                    digest: 1f59a8a39fbd02812ff6e9c6169ef32291ea5f6f1590b6b257bab8e03a2d5692
+                    source: https://api.github.com/repos/spacestate1/namco22-decompile/releases/assets/887350908
 application:
     executable:
         path: "appimage"

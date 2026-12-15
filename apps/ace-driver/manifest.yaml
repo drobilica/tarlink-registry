@@ -8,7 +8,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "0.11.1"
+    current: "0.12.0"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -36,6 +36,14 @@ release:
                 verification:
                     digest: f59b93b387415d4dc816e28404a670e207aa2557def462d001d19c0cbb49c7e0
                     source: https://api.github.com/repos/spacestate1/namco22-decompile/releases/assets/859019442
+        - channel: ""
+          version: 0.12.0
+          artifacts:
+            linux-amd64:
+                url: https://github.com/spacestate1/namco22-decompile/releases/download/0.12.0/AceDriver-x86_64.AppImage
+                verification:
+                    digest: 1f18778d524efba6f9063b186b768d025086c93c1f1f0e3ef1d60a4a2a084584
+                    source: https://api.github.com/repos/spacestate1/namco22-decompile/releases/assets/887350493
 application:
     executable:
         path: "appimage"
