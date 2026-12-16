@@ -9,7 +9,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "0.8.140"
+    current: "0.8.141"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -64,6 +64,19 @@ release:
                 verification:
                     digest: 0bbd10478ec5f69ebb5d1d2444f3c50777ab1da1c0af1a060773babb4d90c4d6
                     source: https://api.github.com/repos/xemu-project/xemu/releases/assets/838581658
+        - channel: ""
+          version: 0.8.141
+          artifacts:
+            linux-amd64:
+                url: https://github.com/xemu-project/xemu/releases/download/v0.8.141/xemu-0.8.141-x86_64.AppImage
+                verification:
+                    digest: 0e274471558e4a894e7d95e212a92fe33b22ae4bb283798a78b12139b10ba6e3
+                    source: https://api.github.com/repos/xemu-project/xemu/releases/assets/883863880
+            linux-arm64:
+                url: https://github.com/xemu-project/xemu/releases/download/v0.8.141/xemu-0.8.141-aarch64.AppImage
+                verification:
+                    digest: fce28ca310bc465948a5dae904e85679b50290045c0a4fe0cd33709df2f0c614
+                    source: https://api.github.com/repos/xemu-project/xemu/releases/assets/883863871
 application:
     executable:
         path: "appimage"

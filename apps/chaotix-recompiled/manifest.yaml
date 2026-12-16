@@ -9,7 +9,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "0.16.7"
+    current: "0.17.0"
     archive: "tar.gz"
     verification:
         algorithm: "sha256"
@@ -60,6 +60,14 @@ release:
                 verification:
                     digest: 5541eb5c4cfa3f9dd6a086db0e690d8e88979e0028b3f39c6c67f074abbb0521
                     source: https://api.github.com/repos/yuutatsubasa/chaotixrecompiled/releases/assets/886622373
+        - channel: ""
+          version: 0.17.0
+          artifacts:
+            linux-amd64:
+                url: https://github.com/YuutaTsubasa/ChaotixRecompiled/releases/download/v0.17.0/ChaotixRecompiled-0.17.0-linux-x64.tar.gz
+                verification:
+                    digest: 52287b81fe057a45bd4f6671f742479b09760140a1c185b84402a00f7f270a2a
+                    source: https://api.github.com/repos/yuutatsubasa/chaotixrecompiled/releases/assets/888789317
 application:
     executable:
         path: "ChaotixRecompiled"
