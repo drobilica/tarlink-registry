@@ -4,27 +4,40 @@ name: Ruff
 summary: Lint and format Python code
 homepage: https://github.com/astral-sh/ruff
 categories:
-- development
-- utilities
+    - development
+    - utilities
 release:
-  current: 0.17.7
-  archive: tar.gz
-  verification:
-    algorithm: sha256
-  releases:
-  - version: 0.17.7
-    artifacts:
-      linux-amd64:
-        url: https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-x86_64-unknown-linux-musl.tar.gz
-        verification:
-          digest: f1be1196d663ca7cb4809fdb9fa1739987e6b4bde5a34b3b699d489199cdc212
-          source: https://api.github.com/repos/astral-sh/ruff/releases/assets/861230413
-      linux-arm64:
-        url: https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-aarch64-unknown-linux-musl.tar.gz
-        verification:
-          digest: 884bfa9e9b31a667ae92354a9ed8726db026202dd7e4acc8796c705c288793e9
-          source: https://api.github.com/repos/astral-sh/ruff/releases/assets/861229948
+    current: 0.17.8
+    archive: tar.gz
+    verification:
+        algorithm: sha256
+    releases:
+        - version: 0.17.7
+          artifacts:
+            linux-amd64:
+                url: https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-x86_64-unknown-linux-musl.tar.gz
+                verification:
+                    digest: f1be1196d663ca7cb4809fdb9fa1739987e6b4bde5a34b3b699d489199cdc212
+                    source: https://api.github.com/repos/astral-sh/ruff/releases/assets/861230413
+            linux-arm64:
+                url: https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-aarch64-unknown-linux-musl.tar.gz
+                verification:
+                    digest: 884bfa9e9b31a667ae92354a9ed8726db026202dd7e4acc8796c705c288793e9
+                    source: https://api.github.com/repos/astral-sh/ruff/releases/assets/861229948
+        - channel: ""
+          version: 0.17.8
+          artifacts:
+            linux-amd64:
+                url: https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-x86_64-unknown-linux-musl.tar.gz
+                verification:
+                    digest: fdd7fac9ac7658db5c045c6683438e08e3f524f9bad68ed7e898b96e3915b96e
+                    source: https://api.github.com/repos/astral-sh/ruff/releases/assets/896881777
+            linux-arm64:
+                url: https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-aarch64-unknown-linux-musl.tar.gz
+                verification:
+                    digest: 4c2f3c40d424e66fb888fad9b4fdae1f08459f45ddd09bb5b517cbdeac41e2aa
+                    source: https://api.github.com/repos/astral-sh/ruff/releases/assets/896881365
 application:
-  executable:
-    name: ruff
-    path: ruff
+    executable:
+        name: ruff
+        path: ruff
