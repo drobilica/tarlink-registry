@@ -7,7 +7,7 @@ categories:
     - development
     - utilities
 release:
-    current: 0.24.0
+    current: 0.25.0
     archive: tar.gz
     verification:
         algorithm: sha256
@@ -37,6 +37,19 @@ release:
                 verification:
                     digest: 99ee3d12dc6fb5d3c13b6ffbef4f7f877dc98d3479e702afb82c5bf75c9ff736
                     source: https://api.github.com/repos/dandavison/delta/releases/assets/893067465
+        - channel: ""
+          version: 0.25.0
+          artifacts:
+            linux-amd64:
+                url: https://github.com/dandavison/delta/releases/download/0.25.0/delta-0.25.0-x86_64-unknown-linux-musl.tar.gz
+                verification:
+                    digest: 40a419159a6edcc8f8e23cdb68c7cbc6bb3648410e3d0261f680894ce57e9960
+                    source: https://api.github.com/repos/dandavison/delta/releases/assets/901659242
+            linux-arm64:
+                url: https://github.com/dandavison/delta/releases/download/0.25.0/delta-0.25.0-aarch64-unknown-linux-gnu.tar.gz
+                verification:
+                    digest: 116f1fc17f8eb68a41c2fb80222b6a5ff6c864403b224b7da71eb98264df6db8
+                    source: https://api.github.com/repos/dandavison/delta/releases/assets/901664545
 application:
     executable:
         name: delta
