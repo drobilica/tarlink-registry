@@ -10,7 +10,7 @@ release:
     default-channel: "stable"
     channels:
         nightly:
-            current: "2.9.239"
+            current: "2.9.241"
         stable:
             current: "2.8.2"
     archive: "appimage"
@@ -129,6 +129,14 @@ release:
                 verification:
                     digest: 91a5bf6d75c0922d91521fdb71373fd7c16fedfd42dc2d2b72bbb99e37340090
                     source: https://api.github.com/repos/pcsx2/pcsx2/releases/assets/894809227
+        - channel: nightly
+          version: 2.9.241
+          artifacts:
+            linux-amd64:
+                url: https://github.com/PCSX2/pcsx2/releases/download/v2.9.241/pcsx2-v2.9.241-linux-appimage-x64-Qt.AppImage
+                verification:
+                    digest: 262dd7676bdd3523245cab271e67c7042982ad4836fd5ad53d8655a7ee49833e
+                    source: https://api.github.com/repos/pcsx2/pcsx2/releases/assets/900964561
 application:
     executable:
         path: "appimage"
