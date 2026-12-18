@@ -8,7 +8,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "0.12.0"
+    current: "0.12.1"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -44,6 +44,14 @@ release:
                 verification:
                     digest: 8e407841a8ea1c3ccfc4d88859559b0d3f3fa49a34708550324ac29fed25d920
                     source: https://api.github.com/repos/spacestate1/namco22-decompile/releases/assets/887350721
+        - channel: ""
+          version: 0.12.1
+          artifacts:
+            linux-amd64:
+                url: https://github.com/spacestate1/namco22-decompile/releases/download/0.12.1/CyberSled-x86_64.AppImage
+                verification:
+                    digest: 97702c7d0b1c7a1c233cf35088768adfa6af8d1104dc1f7494c957233618b0e4
+                    source: https://api.github.com/repos/spacestate1/namco22-decompile/releases/assets/899644414
 application:
     executable:
         path: "appimage"

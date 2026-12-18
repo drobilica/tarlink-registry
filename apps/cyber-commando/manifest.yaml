@@ -8,7 +8,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "0.12.0"
+    current: "0.12.1"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -44,6 +44,14 @@ release:
                 verification:
                     digest: e13119fb53eae115dde3591cc849ac4f4437634b725d2707c703ff4f6248f796
                     source: https://api.github.com/repos/spacestate1/namco22-decompile/releases/assets/887350727
+        - channel: ""
+          version: 0.12.1
+          artifacts:
+            linux-amd64:
+                url: https://github.com/spacestate1/namco22-decompile/releases/download/0.12.1/CyberCommando-x86_64.AppImage
+                verification:
+                    digest: ae1fec623d3e7cdcaa65602e020109304c19c4e5904a85cb3bcb68aee52e4258
+                    source: https://api.github.com/repos/spacestate1/namco22-decompile/releases/assets/899644382
 application:
     executable:
         path: "appimage"

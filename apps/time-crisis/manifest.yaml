@@ -8,7 +8,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "0.12.0"
+    current: "0.12.1"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -44,6 +44,14 @@ release:
                 verification:
                     digest: f4b80c5605eefdff596a443f259b223edb2bac3968fafb5801a79e50d84d5e8a
                     source: https://api.github.com/repos/spacestate1/namco22-decompile/releases/assets/887351170
+        - channel: ""
+          version: 0.12.1
+          artifacts:
+            linux-amd64:
+                url: https://github.com/spacestate1/namco22-decompile/releases/download/0.12.1/TimeCrisis-x86_64.AppImage
+                verification:
+                    digest: 45355e7d4f525dce97aac377a634952c4a75ceddab8d162bc365abaa7bfeb390
+                    source: https://api.github.com/repos/spacestate1/namco22-decompile/releases/assets/899644863
 application:
     executable:
         path: "appimage"

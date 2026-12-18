@@ -9,7 +9,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "0.4.17"
+    current: "0.4.18"
     verification:
         algorithm: "sha256"
     releases:
@@ -195,6 +195,21 @@ release:
                 verification:
                     digest: 148ffd689d29b93ad5eb992a6cb16455b59074044abe3be8294fec622ae46f1e
                     source: https://api.github.com/repos/bryanthaboi/gen1recomp/releases/assets/897206151
+        - channel: ""
+          version: 0.4.18
+          artifacts:
+            linux-amd64:
+                url: https://github.com/bryanthaboi/gen1recomp/releases/download/v0.4.18/gen1recomp-0.4.18-linux-x86_64.AppImage
+                archive: appimage
+                verification:
+                    digest: a0c4ecd713258aa92b7dc272b0df1f50d0692a3f6dc7bcb87ff0c5ab11234bc1
+                    source: https://api.github.com/repos/bryanthaboi/gen1recomp/releases/assets/897807624
+            linux-arm64:
+                url: https://github.com/bryanthaboi/gen1recomp/releases/download/v0.4.18/gen1recomp-0.4.18-linux-arm64.AppImage
+                archive: appimage
+                verification:
+                    digest: dc29ae7b066a56604afdb7acddf502d5cb3791807dafd3b20dfb90e755a80f93
+                    source: https://api.github.com/repos/bryanthaboi/gen1recomp/releases/assets/897807627
 application:
     executable:
         path: "appimage"

@@ -8,7 +8,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "0.12.0"
+    current: "0.12.1"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -44,6 +44,14 @@ release:
                 verification:
                     digest: 8f715bc32467b21e15efcde841f5bb7060b8a1d4093000e0adc364ba6370c647
                     source: https://api.github.com/repos/spacestate1/namco22-decompile/releases/assets/887351272
+        - channel: ""
+          version: 0.12.1
+          artifacts:
+            linux-amd64:
+                url: https://github.com/spacestate1/namco22-decompile/releases/download/0.12.1/TokyoWars-x86_64.AppImage
+                verification:
+                    digest: 09722d6e7b4de52dfed94a55fb29f2138dcae2d6959e63f5a77b878809f8611b
+                    source: https://api.github.com/repos/spacestate1/namco22-decompile/releases/assets/899645066
 application:
     executable:
         path: "appimage"

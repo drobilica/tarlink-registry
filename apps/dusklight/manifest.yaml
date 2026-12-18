@@ -4,47 +4,60 @@ name: "Dusklight"
 summary: "Native port of The Legend of Zelda: Twilight Princess"
 homepage: "https://github.com/TwilitRealm/dusklight"
 categories:
-  - "games"
-  - "recompilation"
+    - "games"
+    - "recompilation"
 requirements:
-  - "original-game-data"
+    - "original-game-data"
 release:
-  current: "2.0.3"
-  archive: "appimage"
-  verification:
-    algorithm: "sha256"
-  releases:
-    - version: "2.0.3"
-      artifacts:
-        linux-amd64:
-          url: "https://github.com/TwilitRealm/dusklight/releases/download/v2.0.3/Dusklight-v2.0.3-linux-x86_64.AppImage"
-          verification:
-            digest: "87ec251963c984ad2b3ac075281431d2221db2297dc19f2ab5daad92e969fc06"
-            source: "https://api.github.com/repos/TwilitRealm/dusklight/releases/assets/600262574"
-        linux-arm64:
-          url: "https://github.com/TwilitRealm/dusklight/releases/download/v2.0.3/Dusklight-v2.0.3-linux-arm64.AppImage"
-          verification:
-            digest: "7f7d72054847277afccdddb93f7cca4e3b730768da64e30a4cdd6774c23bdbf9"
-            source: "https://api.github.com/repos/TwilitRealm/dusklight/releases/assets/600262576"
-    - version: "1.4.1"
-      artifacts:
-        linux-amd64:
-          url: "https://github.com/TwilitRealm/dusklight/releases/download/v1.4.1/Dusklight-v1.4.1-linux-x86_64.AppImage"
-          verification:
-            digest: "f5dd1308c131430945cc12cdd44f22d31e3dd6ec5458498491924a5e9fa92d40"
-            source: "https://api.github.com/repos/TwilitRealm/dusklight/releases/assets/449642741"
-        linux-arm64:
-          url: "https://github.com/TwilitRealm/dusklight/releases/download/v1.4.1/Dusklight-v1.4.1-linux-arm64.AppImage"
-          verification:
-            digest: "5d9214716ae5808b2ce40104f742534e685a4d3cf83fdd3b608c02870e68c363"
-            source: "https://api.github.com/repos/TwilitRealm/dusklight/releases/assets/449642742"
+    current: "2.0.4"
+    archive: "appimage"
+    verification:
+        algorithm: "sha256"
+    releases:
+        - version: "2.0.3"
+          artifacts:
+            linux-amd64:
+                url: "https://github.com/TwilitRealm/dusklight/releases/download/v2.0.3/Dusklight-v2.0.3-linux-x86_64.AppImage"
+                verification:
+                    digest: "87ec251963c984ad2b3ac075281431d2221db2297dc19f2ab5daad92e969fc06"
+                    source: "https://api.github.com/repos/TwilitRealm/dusklight/releases/assets/600262574"
+            linux-arm64:
+                url: "https://github.com/TwilitRealm/dusklight/releases/download/v2.0.3/Dusklight-v2.0.3-linux-arm64.AppImage"
+                verification:
+                    digest: "7f7d72054847277afccdddb93f7cca4e3b730768da64e30a4cdd6774c23bdbf9"
+                    source: "https://api.github.com/repos/TwilitRealm/dusklight/releases/assets/600262576"
+        - version: "1.4.1"
+          artifacts:
+            linux-amd64:
+                url: "https://github.com/TwilitRealm/dusklight/releases/download/v1.4.1/Dusklight-v1.4.1-linux-x86_64.AppImage"
+                verification:
+                    digest: "f5dd1308c131430945cc12cdd44f22d31e3dd6ec5458498491924a5e9fa92d40"
+                    source: "https://api.github.com/repos/TwilitRealm/dusklight/releases/assets/449642741"
+            linux-arm64:
+                url: "https://github.com/TwilitRealm/dusklight/releases/download/v1.4.1/Dusklight-v1.4.1-linux-arm64.AppImage"
+                verification:
+                    digest: "5d9214716ae5808b2ce40104f742534e685a4d3cf83fdd3b608c02870e68c363"
+                    source: "https://api.github.com/repos/TwilitRealm/dusklight/releases/assets/449642742"
+        - channel: ""
+          version: 2.0.4
+          artifacts:
+            linux-amd64:
+                url: https://github.com/TwilitRealm/dusklight/releases/download/v2.0.4/Dusklight-v2.0.4-linux-x86_64.AppImage
+                verification:
+                    digest: 63f677eb2514ac7763aca1d52618a7e991d939181f55781c7d433dd955d06cfd
+                    source: https://api.github.com/repos/twilitrealm/dusklight/releases/assets/898494600
+            linux-arm64:
+                url: https://github.com/TwilitRealm/dusklight/releases/download/v2.0.4/Dusklight-v2.0.4-linux-arm64.AppImage
+                verification:
+                    digest: 67bda4c9705b8855625f48ae3e1443282113344bb60107f5ade36aaa2d18a67d
+                    source: https://api.github.com/repos/twilitrealm/dusklight/releases/assets/898494602
 application:
-  executable:
-    path: "appimage"
-    name: "dusklight"
-    create-bin-link: false
+    executable:
+        path: "appimage"
+        name: "dusklight"
+        create-bin-link: false
 desktop:
-  executable: "dusklight"
-  working-directory: "application-root"
-  categories:
-    - "Game"
+    executable: "dusklight"
+    working-directory: "application-root"
+    categories:
+        - "Game"
