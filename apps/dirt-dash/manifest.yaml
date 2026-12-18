@@ -8,7 +8,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "0.12.0"
+    current: "0.12.1"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -44,6 +44,14 @@ release:
                 verification:
                     digest: d588ce041a4582ebe5622a59a79c8c87b145a8ec66fd07e6f2169de2f7edc4e9
                     source: https://api.github.com/repos/spacestate1/namco22-decompile/releases/assets/887350731
+        - channel: ""
+          version: 0.12.1
+          artifacts:
+            linux-amd64:
+                url: https://github.com/spacestate1/namco22-decompile/releases/download/0.12.1/DirtDash-x86_64.AppImage
+                verification:
+                    digest: b41d56330170dcc52d7c1a2434c004b9408c3096cd9b17b5a232d8ac47ea190d
+                    source: https://api.github.com/repos/spacestate1/namco22-decompile/releases/assets/899644408
 application:
     executable:
         path: "appimage"
