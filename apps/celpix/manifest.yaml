@@ -7,7 +7,7 @@ categories:
     - "game-development"
     - "graphics"
 release:
-    current: "1.2.28"
+    current: "1.2.29"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -50,6 +50,14 @@ release:
                 verification:
                     digest: 32eec53ae55369c24bdb863049ab213524a6f38c3b7bf68868ec663a6a65d192
                     source: https://api.github.com/repos/yorikv/celpix/releases/assets/872592268
+        - channel: ""
+          version: 1.2.29
+          artifacts:
+            linux-amd64:
+                url: https://github.com/YoriKv/celpix/releases/download/v1.2.29/celpix-x86_64.AppImage
+                verification:
+                    digest: 04beb57be84b62a7eff673d21568352897ab804b0c6453816417f8b4d3d99465
+                    source: https://api.github.com/repos/yorikv/celpix/releases/assets/903646648
 application:
     executable:
         path: "appimage"
