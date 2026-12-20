@@ -8,7 +8,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "9.3.2"
+    current: "9.3.3"
     verification:
         algorithm: "sha256"
     releases:
@@ -49,6 +49,15 @@ release:
                 verification:
                     digest: 47fd60f9b1b50be4382c811d6943b9bd29d666e4e07250dac70926c6fd1fd38c
                     source: https://api.github.com/repos/harbourmasters/shipwright/releases/assets/843877839
+        - channel: ""
+          version: 9.3.3
+          artifacts:
+            linux-amd64:
+                url: https://github.com/HarbourMasters/Shipwright/releases/download/9.3.3/SoH-Dewey-Delta.appimage
+                archive: appimage
+                verification:
+                    digest: 31f2acdb490b4655c7de48238bd968ed5c45ec8bb998fce15355b606d37b1eb2
+                    source: https://api.github.com/repos/harbourmasters/shipwright/releases/assets/907903563
 application:
     executable:
         path: "appimage"
