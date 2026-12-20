@@ -9,7 +9,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "1.2.0"
+    current: "1.2.3"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -51,6 +51,14 @@ release:
                 verification:
                     digest: 7eeafe106d84affe3a472c055f0a8c6bd75c97d0d8b324ba07729a7e9bbf88e2
                     source: https://api.github.com/repos/freefrank/lostodysseyrecomp/releases/assets/791279665
+        - channel: ""
+          version: 1.2.3
+          artifacts:
+            linux-amd64:
+                url: https://github.com/freefrank/LostOdysseyRecomp/releases/download/v1.2.3/LostOdysseyRecomp-linux-x64-v1.2.3.AppImage
+                verification:
+                    digest: 7589e618207d121ca4f4c8f38c858ed4dd777771a76fadc37ee5991ae1edb759
+                    source: https://api.github.com/repos/freefrank/lostodysseyrecomp/releases/assets/910395592
 application:
     executable:
         path: "appimage"
