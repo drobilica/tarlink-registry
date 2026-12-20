@@ -4,27 +4,40 @@ name: just
 summary: Run project tasks defined in a justfile
 homepage: https://github.com/casey/just
 categories:
-- development
-- utilities
+    - development
+    - utilities
 release:
-  current: 1.59.0
-  archive: tar.gz
-  verification:
-    algorithm: sha256
-  releases:
-  - version: 1.59.0
-    artifacts:
-      linux-amd64:
-        url: https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-unknown-linux-musl.tar.gz
-        verification:
-          digest: 409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e
-          source: https://api.github.com/repos/casey/just/releases/assets/642949555
-      linux-arm64:
-        url: https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-aarch64-unknown-linux-musl.tar.gz
-        verification:
-          digest: 23871b1702bfd550fb5f901778fd4290ecf2ee034a45a889fbe96d89b188086d
-          source: https://api.github.com/repos/casey/just/releases/assets/642950086
+    current: 1.60.0
+    archive: tar.gz
+    verification:
+        algorithm: sha256
+    releases:
+        - version: 1.59.0
+          artifacts:
+            linux-amd64:
+                url: https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-unknown-linux-musl.tar.gz
+                verification:
+                    digest: 409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e
+                    source: https://api.github.com/repos/casey/just/releases/assets/642949555
+            linux-arm64:
+                url: https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-aarch64-unknown-linux-musl.tar.gz
+                verification:
+                    digest: 23871b1702bfd550fb5f901778fd4290ecf2ee034a45a889fbe96d89b188086d
+                    source: https://api.github.com/repos/casey/just/releases/assets/642950086
+        - channel: ""
+          version: 1.60.0
+          artifacts:
+            linux-amd64:
+                url: https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-unknown-linux-musl.tar.gz
+                verification:
+                    digest: c8f0c3c43a4ad4061857a491dce23427f2828f24cff2ebb6dd8d8024ba79a131
+                    source: https://api.github.com/repos/casey/just/releases/assets/908891807
+            linux-arm64:
+                url: https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-aarch64-unknown-linux-musl.tar.gz
+                verification:
+                    digest: 0f87f3faa0b6de4316e75e599543d9011476299702015191ad085870466125ca
+                    source: https://api.github.com/repos/casey/just/releases/assets/908892178
 application:
-  executable:
-    name: just
-    path: just
+    executable:
+        name: just
+        path: just

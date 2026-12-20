@@ -9,7 +9,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "0.9.1"
+    current: "0.10.0"
     archive: "tar.gz"
     verification:
         algorithm: "sha256"
@@ -29,6 +29,14 @@ release:
                 verification:
                     digest: a5ea02460ab8c1c89bfc5e78fe153d4af3d794b88211c31bcc08937f9d48e236
                     source: https://api.github.com/repos/lfarroco/ogre-battle-64-recomp/releases/assets/705730711
+        - channel: ""
+          version: 0.10.0
+          artifacts:
+            linux-amd64:
+                url: https://github.com/lfarroco/ogre-battle-64-recomp/releases/download/v0.10.0/ogre-battle-64-recomp-linux-x86_64.tar.gz
+                verification:
+                    digest: 73d9ad8d8d5ed6c10080e26aa7acc4fa7e4f859393aed641fe2427c832175785
+                    source: https://api.github.com/repos/lfarroco/ogre-battle-64-recomp/releases/assets/908402317
 application:
     executable:
         path: "ogrebattle64"
