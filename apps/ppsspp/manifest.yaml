@@ -9,7 +9,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "2.0.1"
+    current: "2.0.2"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -52,6 +52,19 @@ release:
                 verification:
                     digest: 8f054d3c4980435a08f313392c89ef344a936ae8685f11f187156a744391e688
                     source: https://api.github.com/repos/hrydgard/ppsspp/releases/assets/892434513
+        - channel: ""
+          version: 2.0.2
+          artifacts:
+            linux-amd64:
+                url: https://github.com/hrydgard/ppsspp/releases/download/v2.0.2/PPSSPP-v2.0.2-anylinux-x86_64.AppImage
+                verification:
+                    digest: 39c8fbfa9f36794d92f674213e02c5c5ba3a3accab1cb72c6c7c1eb4f2887298
+                    source: https://api.github.com/repos/hrydgard/ppsspp/releases/assets/923150611
+            linux-arm64:
+                url: https://github.com/hrydgard/ppsspp/releases/download/v2.0.2/PPSSPP-v2.0.2-anylinux-aarch64.AppImage
+                verification:
+                    digest: c16bf0c39663395a30b84847a1e0dd001c0ca4241f436afb96fcd2828ab47202
+                    source: https://api.github.com/repos/hrydgard/ppsspp/releases/assets/923143804
 application:
     executable:
         path: "appimage"
