@@ -25,3 +25,9 @@ application:
         path: "appimage"
         name: "reg2"
         create-bin-link: false
+desktop:
+    categories:
+        - "Game"
+    icon:
+        url: "https://raw.githubusercontent.com/reG2-project/reG2/486d1a4e873ebf49690ac65ba759cf874f39b658/port/resources/reg2_512.png"
+        sha256: "26a272a107f4d8d875d82cf947cbb53fac41401f165cf85cabcc9373562c7d9f"
