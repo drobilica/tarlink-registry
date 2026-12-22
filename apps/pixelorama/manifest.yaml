@@ -7,7 +7,7 @@ categories:
     - "game-development"
     - "graphics"
 release:
-    current: "1.2.4"
+    current: "1.2.5"
     archive: "tar.gz"
     verification:
         algorithm: "sha256"
@@ -49,6 +49,19 @@ release:
                 verification:
                     digest: 277a22a3a9058e29f35f507b6cd6fe9b7929180ff06f5d18b3aaa4826ae9350b
                     source: https://api.github.com/repos/orama-interactive/pixelorama/releases/assets/706330261
+        - channel: ""
+          version: 1.2.5
+          artifacts:
+            linux-amd64:
+                url: https://github.com/Orama-Interactive/Pixelorama/releases/download/v1.2.5/Pixelorama-Linux-64bit.tar.gz
+                verification:
+                    digest: a0fa82eae95abdad19154acd37962590e65b1a425e1784e68aee843203faabc9
+                    source: https://api.github.com/repos/orama-interactive/pixelorama/releases/assets/922519458
+            linux-arm64:
+                url: https://github.com/Orama-Interactive/Pixelorama/releases/download/v1.2.5/Pixelorama-Linux-ARM64.tar.gz
+                verification:
+                    digest: 93bae16f889fc4513977cbd9629a2b1a78cf235c933ac78fd1a592a9c341fc96
+                    source: https://api.github.com/repos/orama-interactive/pixelorama/releases/assets/922518989
 application:
     executable:
         paths:
