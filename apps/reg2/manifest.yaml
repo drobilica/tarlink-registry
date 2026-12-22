@@ -1,0 +1,27 @@
+schema: 5
+id: "reg2"
+name: "reG2"
+summary: "Native source port of Grand Theft Auto 2"
+homepage: "https://github.com/reG2-project/reG2"
+categories:
+    - "games"
+requirements:
+    - "original-game-data"
+release:
+    current: "0.10.1"
+    archive: "appimage"
+    verification:
+        algorithm: "sha256"
+    releases:
+        - version: "0.10.1"
+          artifacts:
+            linux-amd64:
+                url: "https://github.com/reG2-project/reG2/releases/download/v0.10.1/reG2-linux-x86_64.AppImage"
+                verification:
+                    digest: "c49f311745e50551ed728a57531998d7e60a64d7b6b393fccb4f7d6c066a1e71"
+                    source: "https://api.github.com/repos/reG2-project/reG2/releases/assets/912330955"
+application:
+    executable:
+        path: "appimage"
+        name: "reg2"
+        create-bin-link: false
