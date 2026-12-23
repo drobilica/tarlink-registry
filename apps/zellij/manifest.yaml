@@ -4,26 +4,39 @@ name: Zellij
 summary: Organize terminal sessions with panes and tabs
 homepage: https://github.com/zellij-org/zellij
 categories:
-- utilities
+    - utilities
 release:
-  current: 0.46.1
-  archive: tar.gz
-  verification:
-    algorithm: sha256
-  releases:
-  - version: 0.46.1
-    artifacts:
-      linux-amd64:
-        url: https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-x86_64-unknown-linux-musl.tar.gz
-        verification:
-          digest: 1633211357c236053b51d1ae6415c23f7ff71aaae8e087315e499ceca1b17fa4
-          source: https://api.github.com/repos/zellij-org/zellij/releases/assets/786103951
-      linux-arm64:
-        url: https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-aarch64-unknown-linux-musl.tar.gz
-        verification:
-          digest: 5371af1eae34a22da0fdc0a2d4c4bff648e3e75345adb341f14d93d678487c5c
-          source: https://api.github.com/repos/zellij-org/zellij/releases/assets/786106198
+    current: 0.46.2
+    archive: tar.gz
+    verification:
+        algorithm: sha256
+    releases:
+        - version: 0.46.1
+          artifacts:
+            linux-amd64:
+                url: https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-x86_64-unknown-linux-musl.tar.gz
+                verification:
+                    digest: 1633211357c236053b51d1ae6415c23f7ff71aaae8e087315e499ceca1b17fa4
+                    source: https://api.github.com/repos/zellij-org/zellij/releases/assets/786103951
+            linux-arm64:
+                url: https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-aarch64-unknown-linux-musl.tar.gz
+                verification:
+                    digest: 5371af1eae34a22da0fdc0a2d4c4bff648e3e75345adb341f14d93d678487c5c
+                    source: https://api.github.com/repos/zellij-org/zellij/releases/assets/786106198
+        - channel: ""
+          version: 0.46.2
+          artifacts:
+            linux-amd64:
+                url: https://github.com/zellij-org/zellij/releases/download/v0.46.2/zellij-x86_64-unknown-linux-musl.tar.gz
+                verification:
+                    digest: f2b958c18cbb44dd05b6bc470e49fa96e1e20954de2b7c6436f9e8f2afc0e838
+                    source: https://api.github.com/repos/zellij-org/zellij/releases/assets/927015242
+            linux-arm64:
+                url: https://github.com/zellij-org/zellij/releases/download/v0.46.2/zellij-aarch64-unknown-linux-musl.tar.gz
+                verification:
+                    digest: 41684daf7323b9912507081ad39b25217a255d2e0113e65da6f04c8b33143d76
+                    source: https://api.github.com/repos/zellij-org/zellij/releases/assets/927018863
 application:
-  executable:
-    name: zellij
-    path: zellij
+    executable:
+        name: zellij
+        path: zellij
