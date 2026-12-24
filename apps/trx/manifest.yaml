@@ -8,7 +8,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "1.12"
+    current: "1.13"
     archive: "zip"
     verification:
         algorithm: "sha256"
@@ -28,6 +28,14 @@ release:
                 verification:
                     digest: 278e2bc97749971d18682189c7d737de39ff48132c8014aae74c7d72b996ef17
                     source: https://api.github.com/repos/lostartefacts/trx/releases/assets/703482884
+        - channel: ""
+          version: "1.13"
+          artifacts:
+            linux-amd64:
+                url: https://github.com/LostArtefacts/TRX/releases/download/trx-1.13/TRX-1.13-Linux.zip
+                verification:
+                    digest: 46347ee28d7814a7cea0daba98cc96c05a711572cfde574354d78fdea7fa8ba2
+                    source: https://api.github.com/repos/lostartefacts/trx/releases/assets/934038673
 application:
     executable:
         path: "TRX"
