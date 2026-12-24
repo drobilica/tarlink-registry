@@ -9,11 +9,26 @@ categories:
 requirements:
   - "original-game-data"
 release:
-  current: "1.2.2"
+  current: "1.2.3"
   archive: "zip"
   verification:
     algorithm: "sha256"
   releases:
+    - version: "1.2.3"
+      nested-archive:
+        path: "HarvestMoon64Recompiled.tar.gz"
+        archive: "tar.gz"
+      artifacts:
+        linux-amd64:
+          url: "https://github.com/HarvestMoon64Recomp/HarvestMoon64Recomp/releases/download/v1.2.3/HarvestMoon64Recompiled-v1.2.3-Linux-X64.zip"
+          verification:
+            digest: "e57235f6d235e24fdeeecf733d4476656714decbdcc1583c78f2cdb56f15902a"
+            source: "https://api.github.com/repos/HarvestMoon64Recomp/HarvestMoon64Recomp/releases/assets/932913999"
+        linux-arm64:
+          url: "https://github.com/HarvestMoon64Recomp/HarvestMoon64Recomp/releases/download/v1.2.3/HarvestMoon64Recompiled-v1.2.3-Linux-ARM64.zip"
+          verification:
+            digest: "06183d456c08a78a93be1a03cd23b1fde26827a2981339af7a4bf97ea5cca791"
+            source: "https://api.github.com/repos/HarvestMoon64Recomp/HarvestMoon64Recomp/releases/assets/932911774"
     - version: "1.2.2"
       nested-archive:
         path: "HarvestMoon64Recompiled.tar.gz"
