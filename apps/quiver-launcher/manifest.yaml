@@ -2,39 +2,51 @@ schema: 5
 id: "quiver-launcher"
 name: "Quiver Launcher"
 summary: "Launcher for apps distributed through GitHub and GitLab releases"
-homepage: "https://github.com/tgeorgiadis/quiver-launcher"
+homepage: "https://github.com/QuiverLauncher/quiver-launcher"
 categories:
   - "utilities"
 release:
-  current: "3.5.1"
+  current: "4.4.0"
   archive: "appimage"
   verification:
     algorithm: "sha256"
   releases:
+    - version: "4.4.0"
+      artifacts:
+        linux-amd64:
+          url: "https://github.com/QuiverLauncher/quiver-launcher/releases/download/v4.4.0/QuiverLauncher_4.4.0_amd64.AppImage"
+          verification:
+            digest: "008189b4081f3efe37029097d5473694375b208f254e41edae38a804f1cf1c5b"
+            source: "https://api.github.com/repos/QuiverLauncher/quiver-launcher/releases/assets/933614285"
+        linux-arm64:
+          url: "https://github.com/QuiverLauncher/quiver-launcher/releases/download/v4.4.0/QuiverLauncher_4.4.0_aarch64.AppImage"
+          verification:
+            digest: "50cd7ab20ad9295ac4e32540542b97e3508ef12f2af48ec4ca7f6b53db321cd6"
+            source: "https://api.github.com/repos/QuiverLauncher/quiver-launcher/releases/assets/933614219"
     - version: "3.5.1"
       artifacts:
         linux-amd64:
-          url: "https://github.com/tgeorgiadis/quiver-launcher/releases/download/v3.5.1/QuiverLauncher-linux-x64.AppImage"
+          url: "https://github.com/QuiverLauncher/quiver-launcher/releases/download/v3.5.1/QuiverLauncher-linux-x64.AppImage"
           verification:
             digest: "a8cd5398b6dae924bcec09ece1781c03cbfd73298675476f26fc1c072d3c629b"
-            source: "https://api.github.com/repos/tgeorgiadis/quiver-launcher/releases/assets/643679619"
+            source: "https://api.github.com/repos/QuiverLauncher/quiver-launcher/releases/assets/643679619"
         linux-arm64:
-          url: "https://github.com/tgeorgiadis/quiver-launcher/releases/download/v3.5.1/QuiverLauncher-linux-arm64.AppImage"
+          url: "https://github.com/QuiverLauncher/quiver-launcher/releases/download/v3.5.1/QuiverLauncher-linux-arm64.AppImage"
           verification:
             digest: "d1d84d2dc38e68999dc65d7a53cf09005bf7db5f17e85b585c1d3e170822fb18"
-            source: "https://api.github.com/repos/tgeorgiadis/quiver-launcher/releases/assets/643679476"
+            source: "https://api.github.com/repos/QuiverLauncher/quiver-launcher/releases/assets/643679476"
     - version: "3.4.5"
       artifacts:
         linux-amd64:
-          url: "https://github.com/tgeorgiadis/quiver-launcher/releases/download/v3.4.5/QuiverLauncher-linux-x64.AppImage"
+          url: "https://github.com/QuiverLauncher/quiver-launcher/releases/download/v3.4.5/QuiverLauncher-linux-x64.AppImage"
           verification:
             digest: "877ddfa3628104689f575848ff03512a2cf312a441dede8f80185bbb33626107"
-            source: "https://api.github.com/repos/tgeorgiadis/quiver-launcher/releases/assets/579099271"
+            source: "https://api.github.com/repos/QuiverLauncher/quiver-launcher/releases/assets/579099271"
         linux-arm64:
-          url: "https://github.com/tgeorgiadis/quiver-launcher/releases/download/v3.4.5/QuiverLauncher-linux-arm64.AppImage"
+          url: "https://github.com/QuiverLauncher/quiver-launcher/releases/download/v3.4.5/QuiverLauncher-linux-arm64.AppImage"
           verification:
             digest: "1e78e6504360d192980727f316a7388be04551aa6bfed41c8dd0c38373b0bd8f"
-            source: "https://api.github.com/repos/tgeorgiadis/quiver-launcher/releases/assets/579099251"
+            source: "https://api.github.com/repos/QuiverLauncher/quiver-launcher/releases/assets/579099251"
 application:
   executable:
     path: "appimage"
@@ -46,5 +58,5 @@ desktop:
   categories:
     - "Utility"
   icon:
-    url: "https://raw.githubusercontent.com/tgeorgiadis/quiver-launcher/425506283e453fcea2e1c8176d6aa965e4b16177/Assets/quiver-icon.png"
+    url: "https://raw.githubusercontent.com/QuiverLauncher/quiver-launcher/425506283e453fcea2e1c8176d6aa965e4b16177/Assets/quiver-icon.png"
     sha256: "a49ca0d095649b7fb4b1a2b50505007af645c1bb6a9cbbefa92f28a2a538e844"
