@@ -8,7 +8,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "0.7.20261105"
+    current: "0.8.20261225"
     archive: "tar.gz"
     verification:
         algorithm: "sha256"
@@ -28,6 +28,14 @@ release:
                 verification:
                     digest: 243367deee88522d68b218bd48d3013f98fbd2439343fba0b0d5f3c45e266324
                     source: https://api.github.com/repos/openggf/openggf/releases/assets/717295856
+        - channel: ""
+          version: 0.8.20261225
+          artifacts:
+            linux-amd64:
+                url: https://github.com/OpenGGF/OpenGGF/releases/download/v0.8.20261225/OpenGGF-linux.tar.gz
+                verification:
+                    digest: 967210cf1a3c8a137ebbed46caa586e90dee3d9fcf1bf9578e382e57cd5e23c1
+                    source: https://api.github.com/repos/openggf/openggf/releases/assets/939955886
 application:
     executable:
         path: "OpenGGF"
