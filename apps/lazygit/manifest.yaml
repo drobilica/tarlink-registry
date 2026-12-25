@@ -4,27 +4,40 @@ name: Lazygit
 summary: Manage Git changes in an interactive terminal interface
 homepage: https://github.com/jesseduffield/lazygit
 categories:
-- development
-- utilities
+    - development
+    - utilities
 release:
-  current: 0.68.0
-  archive: tar.gz
-  verification:
-    algorithm: sha256
-  releases:
-  - version: 0.68.0
-    artifacts:
-      linux-amd64:
-        url: https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_linux_x86_64.tar.gz
-        verification:
-          digest: a6d8b2b1e193f5a51cd69d7f33009d38842e57740a38099deb0a2865cd7c58a4
-          source: https://api.github.com/repos/jesseduffield/lazygit/releases/assets/870635625
-      linux-arm64:
-        url: https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_linux_arm64.tar.gz
-        verification:
-          digest: 13b33efd07da18bb72728c794aafbcd5a5f6dd21ad427a235e4edf161660ccce
-          source: https://api.github.com/repos/jesseduffield/lazygit/releases/assets/870635471
+    current: 0.69.0
+    archive: tar.gz
+    verification:
+        algorithm: sha256
+    releases:
+        - version: 0.68.0
+          artifacts:
+            linux-amd64:
+                url: https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_linux_x86_64.tar.gz
+                verification:
+                    digest: a6d8b2b1e193f5a51cd69d7f33009d38842e57740a38099deb0a2865cd7c58a4
+                    source: https://api.github.com/repos/jesseduffield/lazygit/releases/assets/870635625
+            linux-arm64:
+                url: https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_linux_arm64.tar.gz
+                verification:
+                    digest: 13b33efd07da18bb72728c794aafbcd5a5f6dd21ad427a235e4edf161660ccce
+                    source: https://api.github.com/repos/jesseduffield/lazygit/releases/assets/870635471
+        - channel: ""
+          version: 0.69.0
+          artifacts:
+            linux-amd64:
+                url: https://github.com/jesseduffield/lazygit/releases/download/v0.69.0/lazygit_0.69.0_linux_x86_64.tar.gz
+                verification:
+                    digest: d4455e225c3bf0647175fec5469ba0bd0e356f165d6606c0ea7691d7d1f08108
+                    source: https://api.github.com/repos/jesseduffield/lazygit/releases/assets/940845985
+            linux-arm64:
+                url: https://github.com/jesseduffield/lazygit/releases/download/v0.69.0/lazygit_0.69.0_linux_arm64.tar.gz
+                verification:
+                    digest: ab0770a6fc15f30642f0840b7fa36c50f718b153c4c1d5f81516249b8b3f6f93
+                    source: https://api.github.com/repos/jesseduffield/lazygit/releases/assets/940846174
 application:
-  executable:
-    name: lazygit
-    path: lazygit
+    executable:
+        name: lazygit
+        path: lazygit
