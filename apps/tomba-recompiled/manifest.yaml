@@ -9,7 +9,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "1.0.1"
+    current: "1.1.0"
     verification:
         algorithm: "sha256"
     releases:
@@ -50,6 +50,15 @@ release:
                 verification:
                     digest: 9b98bc159bfa8a0b9decb6ff0c10c10ab060b4a226bbcc70889deca7ace5f8c9
                     source: https://api.github.com/repos/mstan/tombarecomp/releases/assets/857463625
+        - channel: ""
+          version: 1.1.0
+          artifacts:
+            linux-amd64:
+                url: https://github.com/mstan/TombaRecomp/releases/download/v1.1.0/TombaRecomp-USA-v1.1.0-linux-x86_64.AppImage
+                archive: appimage
+                verification:
+                    digest: 886dd23ac0bd49b194b5b9bfedc3d704b54fdf111819c6fcdf133de08675ddfb
+                    source: https://api.github.com/repos/mstan/tombarecomp/releases/assets/946012342
 application:
     executable:
         path: "appimage"
