@@ -6,7 +6,7 @@ homepage: https://github.com/junegunn/fzf
 categories:
     - utilities
 release:
-    current: 0.76.0
+    current: 0.77.0
     archive: tar.gz
     verification:
         algorithm: sha256
@@ -36,6 +36,19 @@ release:
                 verification:
                     digest: 1c392676742a34bbadbfd8d8b5223836016a6da9afdc35e6785e32d57d5e85b4
                     source: https://api.github.com/repos/junegunn/fzf/releases/assets/879720977
+        - channel: ""
+          version: 0.77.0
+          artifacts:
+            linux-amd64:
+                url: https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-linux_amd64.tar.gz
+                verification:
+                    digest: 20d43040c0e5f188a0c7b24590dd77b7a8ad511dadd37407312ecbdeb7a28831
+                    source: https://api.github.com/repos/junegunn/fzf/releases/assets/947283448
+            linux-arm64:
+                url: https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-linux_arm64.tar.gz
+                verification:
+                    digest: 9411e9793b2f01e355b01ff20e9ebf31eed485b8ff85c9fd9ce0e8ef22f52c3e
+                    source: https://api.github.com/repos/junegunn/fzf/releases/assets/947283182
 application:
     executable:
         name: fzf
