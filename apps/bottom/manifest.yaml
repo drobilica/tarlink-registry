@@ -6,7 +6,7 @@ homepage: https://github.com/clementtsang/bottom
 categories:
     - utilities
 release:
-    current: 0.16.0
+    current: 0.16.1
     archive: tar.gz
     verification:
         algorithm: sha256
@@ -36,6 +36,19 @@ release:
                 verification:
                     digest: 288f5fe1c8589d5b7ff4d608e9baef23d85b4d18051985c0f82db9a50b544613
                     source: https://api.github.com/repos/clementtsang/bottom/releases/assets/937212186
+        - channel: ""
+          version: 0.16.1
+          artifacts:
+            linux-amd64:
+                url: https://github.com/ClementTsang/bottom/releases/download/0.16.1/bottom_x86_64-unknown-linux-musl.tar.gz
+                verification:
+                    digest: fcb1170a90dd45e267eba4f6c886153439280dba60dbc6f5fdff289d887f2cb1
+                    source: https://api.github.com/repos/clementtsang/bottom/releases/assets/942754262
+            linux-arm64:
+                url: https://github.com/ClementTsang/bottom/releases/download/0.16.1/bottom_aarch64-unknown-linux-musl.tar.gz
+                verification:
+                    digest: acd6f7ffcc717c5b1d701c64cfd07069998def4fc424b7213e242869c7ce1c56
+                    source: https://api.github.com/repos/clementtsang/bottom/releases/assets/942753946
 application:
     executable:
         name: btm
