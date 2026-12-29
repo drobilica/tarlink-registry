@@ -8,7 +8,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "1.1.7"
+    current: "1.1.8"
     archive: "zip"
     verification:
         algorithm: "sha256"
@@ -75,6 +75,14 @@ release:
                 verification:
                     digest: 67b81d63b4727fa8612f9268431c1d15e3e859f43ad2b5fe9cae47bc4662fede
                     source: https://api.github.com/repos/loreanxavier/pt-pc/releases/assets/958180404
+        - channel: ""
+          version: 1.1.8
+          artifacts:
+            linux-amd64:
+                url: https://github.com/LoreanXavier/pt-pc/releases/download/v1.1.8/P.T.PC.Port-portable-linux.zip
+                verification:
+                    digest: 3ae3630139f47f7d3ae677ed87822c8b6786f00dc48f640935c833988e15b854
+                    source: https://api.github.com/repos/loreanxavier/pt-pc/releases/assets/962225222
 application:
     executable:
         path: "pt"
