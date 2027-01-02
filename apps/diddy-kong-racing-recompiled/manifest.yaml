@@ -9,7 +9,7 @@ categories:
 requirements:
     - "original-game-data"
 release:
-    current: "1.0.29"
+    current: "1.0.30"
     archive: "appimage"
     verification:
         algorithm: "sha256"
@@ -170,6 +170,19 @@ release:
                 verification:
                     digest: d25379df1642dded5710f299d4c29aec3deab780fe3dad3d4de9d260c86bc119
                     source: https://api.github.com/repos/thatguymcd/dkr-r/releases/assets/979303098
+        - channel: ""
+          version: 1.0.30
+          artifacts:
+            linux-amd64:
+                url: https://github.com/ThatGuyMcd/DKR-R/releases/download/Version1.0.30/DKR-R-Version1.0.30-Linux-x86_64.AppImage
+                verification:
+                    digest: 446706e814a598f4d982d6755d832532bfe2f683a224293dbbb8ac3e22cc4505
+                    source: https://api.github.com/repos/thatguymcd/dkr-r/releases/assets/987267769
+            linux-arm64:
+                url: https://github.com/ThatGuyMcd/DKR-R/releases/download/Version1.0.30/DKR-R-Version1.0.30-Linux-aarch64.AppImage
+                verification:
+                    digest: b48a8f33aa66433d80969e35896dbf7e3ec9624577962e1b7187c1955f58af10
+                    source: https://api.github.com/repos/thatguymcd/dkr-r/releases/assets/987267704
 application:
     executable:
         path: "appimage"
